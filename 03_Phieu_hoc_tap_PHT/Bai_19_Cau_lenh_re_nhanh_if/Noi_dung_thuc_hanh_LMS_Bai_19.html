@@ -1302,6 +1302,27 @@
         color: #0f172a;
       }
 
+      .print-violation-box {
+        margin-top: 10px;
+        padding: 8px 12px;
+        border: 1px dashed #dc2626;
+        background: #fef2f2;
+        border-radius: 6px;
+        text-align: left;
+        font-size: 9pt;
+        color: #7f1d1d;
+      }
+
+      .print-violation-box.clean {
+        border-color: #16a34a;
+        background: #f0fdf4;
+        color: #166534;
+      }
+
+      .print-violation-box ul {
+        margin: 4px 0 0 18px;
+      }
+
       .quiz-card {
         border: 1px solid #cbd5e1 !important;
         box-shadow: none !important;
@@ -1360,7 +1381,7 @@
       <div class="proctor-metrics">
         <span class="metric-pill" id="live-timer">⏱ 00:00</span>
         <span class="metric-pill" id="live-progress">Đã chọn: 0/20</span>
-        <span class="metric-pill" id="live-violations">Vi phạm: 0/3</span>
+        <span class="metric-pill" id="live-violations">Vi phạm: 0 lần</span>
       </div>
     </div>
 
@@ -1465,7 +1486,7 @@
       <p style="color: var(--text-muted); font-size: 14px;">Đọc kỹ quy chế bên dưới trước khi kích hoạt lượt làm bài mới:</p>
       <ul class="gate-rules">
         <li><strong>Mở Toàn màn hình bắt buộc:</strong> Hệ thống tự động chuyển sang chế độ Fullscreen khi bấm bắt đầu.</li>
-        <li><strong>Chống chuyển Tab &amp; Rời cửa sổ:</strong> Nếu thoát Toàn màn hình, đổi Tab hoặc thu nhỏ trình duyệt sẽ bị ghi nhận <strong>1 lần vi phạm</strong>. Tới <strong>lần thứ 3</strong>, lượt thi tự động bị <strong>HỦY (0 điểm)</strong>.</li>
+        <li><strong>Giám sát chuyển Tab &amp; Rời cửa sổ:</strong> Mọi hành vi thoát Toàn màn hình, đổi Tab hoặc rời cửa sổ đều bị đếm <strong>không giới hạn số lần vi phạm</strong>, lưu vết thời gian và ghi trực tiếp vào <strong>file PDF bài làm</strong> để giáo viên kiểm tra.</li>
         <li><strong>Chống sao chép &amp; Inspect:</strong> Chuột phải, bôi đen, sao chép và công cụ DevTools bị vô hiệu hóa hoàn toàn trên toàn bộ trang web.</li>
         <li><strong>Đảo ngẫu nhiên mỗi lượt:</strong> Thứ tự 20 câu hỏi và 4 phương án A, B, C, D được xáo trộn tự động ở mỗi lượt làm bài.</li>
         <li><strong>Điều kiện Xuất PDF:</strong> Hoàn thành <strong>đủ 3 lượt đạt từ 9.0 điểm trở lên</strong> (tối thiểu 18/20 câu đúng mỗi lượt).</li>
@@ -1504,6 +1525,7 @@
         </thead>
         <tbody id="print-history-body"></tbody>
       </table>
+      <div id="print-violation-summary" class="print-violation-box"></div>
     </div>
 
     <!-- DANH SÁCH 20 CÂU HỎI TRẮC NGHIỆM (RENDER ĐỘNG KHI BẮT ĐẦU LƯỢT) -->
@@ -2027,7 +2049,6 @@ Năm 2024 là năm nhuận.</div>
   const STORAGE_KEY = "ahs_tin10_bai19_proctor_v1";
   const REQUIRED_PASSES = 3;
   const PASS_SCORE_THRESHOLD = 9.0;
-  const MAX_VIOLATIONS_PER_ATTEMPT = 3;
   const LETTERS = ["A", "B", "C", "D"];
 
   function decodeBank() {
@@ -2438,7 +2459,7 @@ Năm 2024 là năm nhuận.</div>
   function updateLiveViolationPill() {
     const pill = document.getElementById("live-violations");
     if (!pill) return;
-    pill.textContent = `Vi phạm: ${currentViolations}/${MAX_VIOLATIONS_PER_ATTEMPT}`;
+    pill.textContent = `Vi phạm: ${currentViolations} lần`;
     pill.classList.toggle("danger", currentViolations > 0);
   }
 
@@ -2448,10 +2469,11 @@ Năm 2024 là năm nhuận.</div>
     if (now - lastViolationTime < 1500) return; // chống đếm trùng blur + visibilitychange cùng lúc
     lastViolationTime = now;
 
+    const timeStr = new Date().toLocaleTimeString("vi-VN");
     currentViolations += 1;
     persistedData.totalViolations += 1;
     currentViolationLogs.push({
-      time: new Date().toLocaleTimeString("vi-VN"),
+      time: timeStr,
       reason
     });
     saveStorage();
@@ -2463,28 +2485,10 @@ Năm 2024 là năm nhuận.</div>
     const descEl = document.getElementById("violation-modal-desc");
     const actionBtn = document.getElementById("violation-action-btn");
 
-    if (currentViolations >= MAX_VIOLATIONS_PER_ATTEMPT) {
-      // HỦY LƯỢT LÀM BÀI DO VI PHẠM LẦN 3
-      cancelAttemptDueToCheating(reason);
-      if (titleEl) titleEl.textContent = "🚫 LƯỢT LÀM BÀI ĐÃ BỊ HỦY DO GIAN LẬN!";
-      if (countEl) countEl.textContent = `Vi phạm lần ${currentViolations} / ${MAX_VIOLATIONS_PER_ATTEMPT} — HỦY LƯỢT`;
-      if (descEl) {
-        descEl.innerHTML = `Lý do cuối: <strong>${escapeHtml(reason)}</strong>.<br>Lượt làm bài #${currentAttemptNumber} đã bị hủy (0.0 điểm) và ghi vào nhật ký giám sát. Em phải làm lại từ đầu.`;
-      }
-      if (actionBtn) {
-        actionBtn.innerHTML = "<span>🔄</span> Đóng thông báo &amp; Quay lại màn hình chính";
-        actionBtn.onclick = closeViolationModalAfterCancel;
-      }
-      isViolationModalOpen = true;
-      if (overlay) overlay.classList.add("visible");
-      return;
-    }
-
-    // CẢNH BÁO LẦN 1 HOẶC LẦN 2
     if (titleEl) titleEl.textContent = "🚨 CẢNH BÁO VI PHẠM QUY CHẾ PHÒNG THI!";
-    if (countEl) countEl.textContent = `Vi phạm lần ${currentViolations} / ${MAX_VIOLATIONS_PER_ATTEMPT}`;
+    if (countEl) countEl.textContent = `Đã ghi nhận vi phạm lần thứ ${currentViolations}`;
     if (descEl) {
-      descEl.innerHTML = `Hệ thống phát hiện hành vi: <strong>${escapeHtml(reason)}</strong>.<br>Lưu ý: Nếu đạt <strong>3 lần vi phạm</strong>, lượt làm bài hiện tại sẽ tự động bị hủy!`;
+      descEl.innerHTML = `Hệ thống phát hiện hành vi: <strong>${escapeHtml(reason)}</strong> lúc <strong>${timeStr}</strong>.<br>Số lần và chi tiết vi phạm này đã được lưu lại và sẽ <strong>in trực tiếp vào file PDF bài làm</strong> để giáo viên kiểm tra.`;
     }
     if (actionBtn) {
       actionBtn.innerHTML = "<span>🔒</span> Quay lại Toàn màn hình &amp; Tiếp tục làm bài";
@@ -2500,13 +2504,6 @@ Năm 2024 là năm nhuận.</div>
     if (overlay) overlay.classList.remove("visible");
     lastViolationTime = Date.now(); // tránh blur ngay khi click đóng modal
     requestSafeFullscreen();
-  }
-
-  function closeViolationModalAfterCancel() {
-    isViolationModalOpen = false;
-    const overlay = document.getElementById("violation-overlay");
-    if (overlay) overlay.classList.remove("visible");
-    scrollToTop();
   }
 
   function finishAttemptLifecycle() {
@@ -2525,35 +2522,6 @@ Năm 2024 là năm nhuận.</div>
 
     const liveBar = document.getElementById("proctor-live-bar");
     if (liveBar) liveBar.classList.remove("active");
-  }
-
-  function cancelAttemptDueToCheating(lastReason) {
-    const durationSec = Math.round((Date.now() - attemptStartTs) / 1000);
-    const sessionRecord = {
-      attemptNumber: currentAttemptNumber,
-      startedAt: new Date(attemptStartTs).toLocaleTimeString("vi-VN"),
-      submittedAt: new Date().toLocaleString("vi-VN"),
-      durationSec,
-      score: 0.0,
-      correctCount: 0,
-      totalQuestions: 20,
-      violations: currentViolations,
-      violationLogs: currentViolationLogs.slice(),
-      status: "CANCELLED_CHEAT"
-    };
-    persistedData.sessions.push(sessionRecord);
-    saveStorage();
-
-    finishAttemptLifecycle();
-    studentAnswers = {};
-    currentQuestions = [];
-
-    document.getElementById("quiz-active-workspace").style.display = "none";
-    document.getElementById("quiz-start-gate").style.display = "block";
-    const stickyBar = document.getElementById("sticky-quiz-bar");
-    if (stickyBar) stickyBar.classList.add("hidden");
-
-    renderPersistedUI();
   }
 
   // =========================================================================
@@ -2807,6 +2775,9 @@ Năm 2024 là năm nhuận.</div>
         const stText = s.status === "PASSED"
           ? "Đạt ≥ 9.0"
           : (s.status === "CANCELLED_CHEAT" ? "Hủy do vi phạm" : "Chưa đạt");
+        const violCell = s.violations > 0
+          ? `<span style="color: #dc2626; font-weight: bold;">${s.violations} lần</span>`
+          : `0`;
         return `
           <tr>
             <td>#${s.attemptNumber}</td>
@@ -2814,11 +2785,34 @@ Năm 2024 là năm nhuận.</div>
             <td>${formatDuration(s.durationSec)}</td>
             <td><b>${s.score.toFixed(1)}/10</b></td>
             <td>${s.correctCount}/20</td>
-            <td>${s.violations}</td>
+            <td>${violCell}</td>
             <td>${stText}</td>
           </tr>
         `;
       }).join("");
+    }
+
+    // Đổ chi tiết nhật ký vi phạm vào khung in PDF
+    const printViolationEl = document.getElementById("print-violation-summary");
+    if (printViolationEl) {
+      const allLogs = [];
+      persistedData.sessions.forEach(s => {
+        if (Array.isArray(s.violationLogs)) {
+          s.violationLogs.forEach(log => {
+            allLogs.push(`Lượt #${s.attemptNumber} (${escapeHtml(log.time)}): ${escapeHtml(log.reason)}`);
+          });
+        }
+      });
+      if (persistedData.totalViolations === 0 && allLogs.length === 0) {
+        printViolationEl.className = "print-violation-box clean";
+        printViolationEl.innerHTML = "<strong>✅ Nhật ký Giám sát:</strong> Không phát hiện vi phạm quy chế nào trong toàn bộ các lượt làm bài.";
+      } else {
+        printViolationEl.className = "print-violation-box";
+        const logItems = allLogs.length > 0
+          ? `<ul>${allLogs.map(item => `<li>${item}</li>`).join("")}</ul>`
+          : "";
+        printViolationEl.innerHTML = `<strong>⚠️ Nhật ký Giám sát — Tổng số lần vi phạm: ${persistedData.totalViolations} lần</strong>${logItems}`;
+      }
     }
 
     // Đảm bảo có bài chi tiết 20 câu của lượt đạt chuẩn gần nhất khi in (ngay cả sau F5)
