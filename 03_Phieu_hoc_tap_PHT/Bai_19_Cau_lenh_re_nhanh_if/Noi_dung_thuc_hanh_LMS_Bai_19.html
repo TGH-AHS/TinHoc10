@@ -1,0 +1,3067 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Liệu Thực Hành Python Online - Bài 19: Câu Lệnh Rẽ Nhánh IF | Asian School</title>
+  <style>
+    :root {
+      --primary: #0267B1;
+      --primary-dark: #014c83;
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --code-bg: #1e1e1e;
+      --terminal-bg: #0b1120;
+      --border: #e2e8f0;
+      --radius: 10px;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    input[type="text"] {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 88px 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* BANNER HEADER */
+    .banner {
+      background: linear-gradient(135deg, #0267B1 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::after {
+      content: "🛡️";
+      position: absolute;
+      right: 20px;
+      bottom: -15px;
+      font-size: 105px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .banner h3 {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .banner h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .banner p {
+      font-size: 14.5px;
+      color: #e2e8f0;
+      max-width: 780px;
+    }
+
+    /* TAB NAVIGATION */
+    .tab-nav-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      top: 2px;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      background: #ffffff;
+      border-color: var(--primary);
+      border-bottom: 3px solid #ffffff;
+      box-shadow: 0 -4px 6px -1px rgba(2, 103, 177, 0.08);
+      top: 2px;
+    }
+
+    .tab-btn.locked-during-exam {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .tab-badge {
+      background: #e0f2fe;
+      color: var(--primary);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+
+    .tab-badge.completed {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* PROCTOR LIVE BAR */
+    .proctor-live-bar {
+      display: none;
+      position: sticky;
+      top: 10px;
+      z-index: 950;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.4);
+      border: 1.5px solid #38bdf8;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .proctor-live-bar.active {
+      display: flex;
+    }
+
+    .proctor-status-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse-green 1.6s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .proctor-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .metric-pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .metric-pill.danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    /* QUIZ CONTROL CARD & MILESTONES */
+    .quiz-control-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .student-info-grid {
+      display: grid;
+      grid-template-columns: 3fr 1.2fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .student-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background-color: #f8fafc;
+      transition: all 0.2s ease;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 103, 177, 0.15);
+    }
+
+    .input-group input[readonly] {
+      background-color: #e2e8f0;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    /* 3 MILESTONE BADGES */
+    .milestones-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .milestones-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .milestones-header h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .milestones-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .milestones-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .milestone-item {
+      background: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .milestone-item.achieved {
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      box-shadow: 0 4px 10px rgba(34, 197, 94, 0.12);
+    }
+
+    .milestone-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .milestone-item.achieved .milestone-icon {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .milestone-info strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--secondary);
+    }
+
+    .milestone-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .milestone-item.achieved .milestone-info span {
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .completion-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, #dcfce7 0%, #eff6ff 100%);
+      border: 1.5px solid #22c55e;
+      border-radius: 8px;
+      color: #166534;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .completion-banner.visible {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* TOOLBAR BUTTONS */
+    .quiz-actions-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-export {
+      background-color: #10b981;
+      color: #ffffff;
+    }
+
+    .btn-export:hover:not(:disabled) {
+      background-color: #059669;
+      transform: translateY(-1px);
+    }
+
+    .btn-locked {
+      background-color: #cbd5e1 !important;
+      color: #475569 !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
+    .btn-outline {
+      background-color: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-danger-outline {
+      background-color: #fff5f5;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      margin-left: auto;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: #fee2e2;
+    }
+
+    /* SESSION HISTORY TABLE */
+    .history-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .history-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .history-table-wrap {
+      overflow-x: auto;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .history-table th, .history-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .history-table th {
+      background: #f8fafc;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .status-pass { background: #dcfce7; color: #166534; }
+    .status-fail { background: #fef3c7; color: #92400e; }
+    .status-cheat { background: #fee2e2; color: #b91c1c; }
+
+    /* QUIZ START GATE */
+    .quiz-start-gate {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px -5px rgba(2, 103, 177, 0.12);
+    }
+
+    .gate-icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-start-gate h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .gate-rules {
+      max-width: 650px;
+      margin: 14px auto 22px auto;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .gate-rules li {
+      margin: 6px 0 6px 18px;
+    }
+
+    /* RESULT BOX */
+    .result-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .result-score-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .result-details h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+
+    .result-details p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* QUIZ QUESTION CARDS */
+    .quiz-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease;
+    }
+
+    .quiz-card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .quiz-question-header {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .q-badge {
+      background: #e2e8f0;
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.5;
+    }
+
+    .q-text code {
+      font-family: Consolas, 'Courier New', monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      color: #b91c1c;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background-color: #f8fafc;
+    }
+
+    .quiz-option:hover {
+      background-color: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .quiz-option input[type="radio"] {
+      display: none;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 13px;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      font-size: 14px;
+      color: var(--text);
+      flex-grow: 1;
+    }
+
+    .opt-text code {
+      font-family: Consolas, monospace;
+      background: #ffffff;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .quiz-option.selected {
+      background-color: #f0f7ff;
+      border-color: var(--primary);
+    }
+
+    .quiz-option.selected .opt-letter {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .quiz-option.correct-answer {
+      background-color: #f0fdf4 !important;
+      border-color: #22c55e !important;
+    }
+
+    .quiz-option.correct-answer .opt-letter {
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+    }
+
+    .quiz-option.wrong-answer {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+    }
+
+    .quiz-option.wrong-answer .opt-letter {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+    }
+
+    .opt-status-icon {
+      font-size: 16px;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 6px 6px 0;
+      font-size: 13.5px;
+    }
+
+    .feedback-answer {
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .feedback-explain {
+      color: var(--text-muted);
+    }
+
+    /* VALIDATION ERROR STYLES */
+    .input-error {
+      border-color: #ef4444 !important;
+      background-color: #fff5f5 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+      animation: shake 0.3s ease-in-out;
+    }
+
+    .unanswered-card {
+      border: 2px solid #ef4444 !important;
+      background-color: #fffaf0 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+    }
+
+    .unanswered-card .q-badge {
+      background-color: #ef4444 !important;
+      color: #ffffff !important;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    /* BOTTOM SUBMIT CARD */
+    .bottom-submit-card {
+      background: #ffffff;
+      border: 2px solid #0267B1;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 25px -5px rgba(2, 103, 177, 0.15);
+    }
+
+    .bottom-submit-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .submit-header-icon {
+      font-size: 32px;
+      background: #e0f2fe;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .bottom-submit-header h3 {
+      font-size: 19px;
+      color: var(--secondary);
+      font-weight: 800;
+    }
+
+    .bottom-submit-header p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .progress-container {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0267B1 0%, #10b981 100%);
+      border-radius: 9999px;
+      transition: width 0.3s ease;
+    }
+
+    .bottom-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-lg {
+      padding: 13px 22px !important;
+      font-size: 14.5px !important;
+      font-weight: 700 !important;
+      border-radius: 10px !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    /* STICKY FLOATING BAR */
+    .sticky-quiz-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.35), 0 0 0 1.5px rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 999;
+    }
+
+    .sticky-quiz-bar.hidden {
+      display: none !important;
+    }
+
+    .sticky-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding-right: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sticky-badge {
+      background: #0267B1;
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sticky-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sticky-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sticky-btn-submit { background: #0267B1; color: #ffffff; }
+    .sticky-btn-pdf { background: #10b981; color: #ffffff; }
+
+    /* ANTI-CHEAT OVERLAYS */
+    .security-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.96);
+      z-index: 99998;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .security-overlay.visible {
+      display: flex;
+    }
+
+    .security-modal {
+      background: #ffffff;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      border-top: 6px solid #dc2626;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .security-modal-icon {
+      font-size: 52px;
+      margin-bottom: 12px;
+    }
+
+    .security-modal h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #b91c1c;
+      margin-bottom: 10px;
+    }
+
+    .security-modal p {
+      font-size: 14.5px;
+      color: #334155;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .violation-counter-pill {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 18px;
+      border: 1px solid #fca5a5;
+    }
+
+    /* PRACTICE SECTION STYLES */
+    .action-bar {
+      background-color: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .action-bar-text {
+      font-size: 14px;
+      color: #92400e;
+      font-weight: 500;
+    }
+
+    .btn-ide {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--primary);
+      color: #ffffff !important;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 4px 6px -1px rgba(2, 103, 177, 0.3);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 28px 0 16px 0;
+      padding-left: 12px;
+      border-left: 4px solid var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .example-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .card-title-group h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .card-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-desc code {
+      font-family: Consolas, monospace;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #b91c1c;
+    }
+
+    .vscode-window {
+      background-color: var(--code-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid #334155;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .vscode-header {
+      background-color: #252526;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid #333333;
+    }
+
+    .vscode-dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background-color: #ff5f56; }
+    .dot-yellow { background-color: #ffbd2e; }
+    .dot-green { background-color: #27c93f; }
+
+    .vscode-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #1e1e1e;
+      color: #cccccc;
+      font-size: 12.5px;
+      padding: 4px 14px;
+      border-top: 1.5px solid var(--primary);
+      border-radius: 4px 4px 0 0;
+      font-family: Consolas, 'Courier New', monospace;
+    }
+
+    .vscode-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: #1e293b;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #334155;
+    }
+
+    .vscode-body {
+      padding: 14px 16px;
+      font-family: 'Consolas', 'Fira Code', 'Monaco', monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d4d4d4;
+      overflow-x: auto;
+    }
+
+    .code-line { display: flex; margin: 2px 0; }
+    .line-num {
+      width: 28px;
+      color: #858585;
+      text-align: right;
+      margin-right: 16px;
+      flex-shrink: 0;
+    }
+    .line-content { white-space: pre; }
+    .c-keyword { color: #c586c0; font-weight: bold; }
+    .c-func { color: #dcdcaa; font-weight: bold; }
+    .c-str { color: #ce9178; }
+    .c-num { color: #b5cea8; }
+    .c-comment { color: #6a9955; font-style: italic; }
+    .c-op { color: #ffd700; }
+    .c-var { color: #9cdcfe; }
+
+    .terminal-box {
+      background-color: var(--terminal-bg);
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+    }
+
+    .terminal-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .terminal-content {
+      color: #4ade80;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .terminal-input-prompt { color: #38bdf8; }
+    .terminal-user-input { color: #facc15; font-weight: bold; text-decoration: underline; }
+
+    .note-box {
+      background-color: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #334155;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* PRINT ONLY HEADER */
+    .print-only-header {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.4 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .banner,
+      .tab-nav-wrapper,
+      #tab-content-practice,
+      .quiz-control-card,
+      .history-card,
+      .quiz-start-gate,
+      .bottom-submit-card,
+      .proctor-live-bar,
+      .sticky-quiz-bar,
+      .security-overlay,
+      #toast-notification,
+      .no-print {
+        display: none !important;
+      }
+
+      #tab-content-quiz, #quiz-list {
+        display: block !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #0267B1;
+      }
+
+      .print-school-title {
+        font-size: 11.5pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #475569;
+      }
+
+      .print-exam-title {
+        font-size: 14.5pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #0267B1;
+        margin: 4px 0;
+      }
+
+      .print-sub-title {
+        font-size: 10pt;
+        font-style: italic;
+        color: #64748b;
+        margin-bottom: 10px;
+      }
+
+      .print-student-meta {
+        display: grid;
+        grid-template-columns: 1.8fr 1fr 1fr;
+        gap: 8px;
+        background: #f8fafc;
+        border: 1px dashed #94a3b8;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 9.5pt;
+        text-align: left;
+        margin-bottom: 12px;
+      }
+
+      .print-history-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+        margin-top: 8px;
+        text-align: left;
+      }
+
+      .print-history-table th, .print-history-table td {
+        border: 1px solid #cbd5e1;
+        padding: 5px 8px;
+      }
+
+      .print-history-table th {
+        background: #e0f2fe !important;
+        color: #0f172a;
+      }
+
+      .quiz-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        padding: 9px 12px !important;
+        margin-bottom: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .q-badge {
+        background: #0267B1 !important;
+        color: #ffffff !important;
+        font-size: 9pt !important;
+      }
+
+      .q-text { font-size: 10pt !important; }
+      .quiz-option { padding: 4px 8px !important; font-size: 9.5pt !important; }
+      .opt-letter { width: 18px !important; height: 18px !important; font-size: 9pt !important; }
+      .quiz-feedback { margin-top: 5px !important; padding: 5px 8px !important; font-size: 9pt !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="main-app-container">
+
+  <!-- BANNER HEADER -->
+  <div class="banner">
+    <h3>Trường Quốc Tế Á Châu — Tin Học 10</h3>
+    <h1>HỌC LIỆU THỰC HÀNH &amp; KIỂM TRA: BÀI 19 — CÂU LỆNH RẼ NHÁNH IF</h1>
+    <p>Hệ thống trắc nghiệm giám sát chống gian lận (Toàn màn hình • Khóa chuyển Tab • Chống Copy/Inspect • Đảo câu hỏi) kết hợp 12 bài thực hành VS Code trên <strong>pythononline.net</strong>.</p>
+  </div>
+
+  <!-- TAB NAVIGATION BAR -->
+  <div class="tab-nav-wrapper no-print">
+    <button class="tab-btn active" id="tab-btn-quiz" onclick="switchMainTab('quiz')">
+      <span>📝</span> 1. TRẮC NGHIỆM GIÁM SÁT (3 LƯỢT ≥ 9.0)
+      <span class="tab-badge" id="tab-badge-progress">0/3 lượt đạt</span>
+    </button>
+    <button class="tab-btn" id="tab-btn-practice" onclick="switchMainTab('practice')">
+      <span>💻</span> 2. THỰC HÀNH LẬP TRÌNH (12 BÀI SGK)
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: TRẮC NGHIỆM GIÁM SÁT CHỐNG GIAN LẬN                             -->
+  <!-- ===================================================================== -->
+  <div id="tab-content-quiz" class="tab-pane active">
+
+    <!-- THANH GIÁM SÁT TRỰC TIẾP KHI ĐANG LÀM BÀI -->
+    <div id="proctor-live-bar" class="proctor-live-bar no-print">
+      <div class="proctor-status-left">
+        <span class="pulse-dot"></span>
+        <span>🛡️ ĐANG GIÁM SÁT PHÒNG THI — LƯỢT #<span id="live-attempt-num">1</span></span>
+      </div>
+      <div class="proctor-metrics">
+        <span class="metric-pill" id="live-timer">⏱ 00:00</span>
+        <span class="metric-pill" id="live-progress">Đã chọn: 0/20</span>
+        <span class="metric-pill" id="live-violations">Vi phạm: 0/3</span>
+      </div>
+    </div>
+
+    <!-- KHUNG THÔNG TIN HỌC SINH, MỤC TIÊU 3 LƯỢT & NÚT ĐIỀU KHIỂN -->
+    <div class="quiz-control-card no-print">
+      <div class="student-info-grid">
+        <div class="input-group">
+          <label for="student-name">👤 Họ và tên học sinh:</label>
+          <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn An..." autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="student-class">🏫 Lớp:</label>
+          <input type="text" id="student-class" placeholder="Ví dụ: 10A1..." autocomplete="off">
+        </div>
+      </div>
+
+      <!-- BẢNG MỤC TIÊU 3 LƯỢT >= 9.0 ĐIỂM -->
+      <div class="milestones-box">
+        <div class="milestones-header">
+          <h4>🎯 Tiến độ Mục tiêu Hoàn thành (Cần 3 lượt đạt ≥ 9.0 điểm — tối thiểu 18/20 câu đúng)</h4>
+          <span class="milestones-sub" id="milestone-summary-text">Đã đạt: 0 / 3 lượt</span>
+        </div>
+        <div class="milestones-grid">
+          <div class="milestone-item" id="milestone-1">
+            <div class="milestone-icon">1</div>
+            <div class="milestone-info">
+              <strong>Lượt đạt #1 (≥ 9.0đ)</strong>
+              <span id="milestone-1-desc">Chưa hoàn thành</span>
+            </div>
+          </div>
+          <div class="milestone-item" id="milestone-2">
+            <div class="milestone-icon">2</div>
+            <div class="milestone-info">
+              <strong>Lượt đạt #2 (≥ 9.0đ)</strong>
+              <span id="milestone-2-desc">Chưa hoàn thành</span>
+            </div>
+          </div>
+          <div class="milestone-item" id="milestone-3">
+            <div class="milestone-icon">3</div>
+            <div class="milestone-info">
+              <strong>Lượt đạt #3 (≥ 9.0đ)</strong>
+              <span id="milestone-3-desc">Chưa hoàn thành</span>
+            </div>
+          </div>
+        </div>
+        <div id="completion-banner" class="completion-banner">
+          <span>🏆 CHÚC MỪNG! Em đã hoàn thành xuất sắc 3/3 lượt đạt ≥ 9.0 điểm. Chức năng Xuất PDF chứng nhận đã được mở khóa!</span>
+        </div>
+      </div>
+
+      <div class="quiz-actions-toolbar">
+        <button class="btn btn-primary" id="btn-start-attempt" onclick="startNewAttempt()">
+          <span>🚀</span> Bắt đầu Lượt làm bài #1 (Toàn màn hình)
+        </button>
+        <button class="btn btn-export btn-locked" id="btn-export-pdf" onclick="exportPDF()">
+          <span>🔒</span> Khóa PDF (Cần 3/3 lượt ≥ 9.0 — Hiện 0/3)
+        </button>
+        <button class="btn btn-danger-outline" id="btn-reset-storage" onclick="resetStudentStorage()">
+          <span>🗑️</span> Đổi học sinh
+        </button>
+      </div>
+
+      <!-- KẾT QUẢ LƯỢT VỪA NỘP -->
+      <div id="quiz-result-box" class="result-box" style="display: none;">
+        <div class="result-score-tag" id="score-badge">Điểm: --/10</div>
+        <div class="result-details">
+          <h4 id="score-title">Kết quả lượt làm bài</h4>
+          <p id="score-desc">Đang tải kết quả...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LỊCH SỬ CÁC PHIÊN LÀM BÀI (LƯU TRONG LOCAL STORAGE) -->
+    <div class="history-card no-print">
+      <div class="history-title">
+        <span>📊 Nhật ký Phiên làm bài &amp; Giám sát (Lưu tự động trên trình duyệt)</span>
+        <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="history-stats-badge">0 lượt đã thực hiện • 0 vi phạm</span>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Lượt</th>
+              <th>Thời gian nộp</th>
+              <th>Thời lượng</th>
+              <th>Điểm số</th>
+              <th>Vi phạm</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="session-history-body">
+            <tr><td colspan="6" style="text-align: center; color: #64748b; padding: 14px;">Chưa có phiên làm bài nào được ghi nhận. Hãy nhập Họ tên, Lớp và bấm "Bắt đầu Lượt làm bài".</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CỔNG BẮT ĐẦU LƯỢT THI -->
+    <div id="quiz-start-gate" class="quiz-start-gate no-print">
+      <div class="gate-icon">🛡️</div>
+      <h3>Cổng Vào Phòng Thi Trắc Nghiệm Bài 19 (Chế độ Giám Sát)</h3>
+      <p style="color: var(--text-muted); font-size: 14px;">Đọc kỹ quy chế bên dưới trước khi kích hoạt lượt làm bài mới:</p>
+      <ul class="gate-rules">
+        <li><strong>Mở Toàn màn hình bắt buộc:</strong> Hệ thống tự động chuyển sang chế độ Fullscreen khi bấm bắt đầu.</li>
+        <li><strong>Chống chuyển Tab &amp; Rời cửa sổ:</strong> Nếu thoát Toàn màn hình, đổi Tab hoặc thu nhỏ trình duyệt sẽ bị ghi nhận <strong>1 lần vi phạm</strong>. Tới <strong>lần thứ 3</strong>, lượt thi tự động bị <strong>HỦY (0 điểm)</strong>.</li>
+        <li><strong>Chống sao chép &amp; Inspect:</strong> Chuột phải, bôi đen, sao chép và công cụ DevTools bị vô hiệu hóa hoàn toàn trên toàn bộ trang web.</li>
+        <li><strong>Đảo ngẫu nhiên mỗi lượt:</strong> Thứ tự 20 câu hỏi và 4 phương án A, B, C, D được xáo trộn tự động ở mỗi lượt làm bài.</li>
+        <li><strong>Điều kiện Xuất PDF:</strong> Hoàn thành <strong>đủ 3 lượt đạt từ 9.0 điểm trở lên</strong> (tối thiểu 18/20 câu đúng mỗi lượt).</li>
+      </ul>
+      <button class="btn btn-primary btn-lg" onclick="startNewAttempt()">
+        <span>🚀</span> TÔI ĐÃ HIỂU — BẮT ĐẦU LÀM BÀI NGAY
+      </button>
+    </div>
+
+    <!-- KHUNG IN ẤN CHUẨN A4 (CHỈ HIỆN KHI XUẤT PDF) -->
+    <div class="print-only-header">
+      <div class="print-school-title">TRƯỜNG QUỐC TẾ Á CHÂU — THE ASIAN SCHOOL</div>
+      <div class="print-exam-title">PHIẾU CHỨNG NHẬN HOÀN THÀNH BÀI 19: CÂU LỆNH RẼ NHÁNH IF</div>
+      <div class="print-sub-title">Tin học 10 (KNTT) — Đã hoàn tất 3/3 lượt kiểm tra giám sát đạt từ 9.0 điểm trở lên</div>
+
+      <div class="print-student-meta">
+        <div><b>Họ và tên:</b> <span id="print-student-name">...</span></div>
+        <div><b>Lớp:</b> <span id="print-student-class">...</span></div>
+        <div><b>Ngày xuất PDF:</b> <span id="print-student-date">...</span></div>
+        <div><b>Trạng thái:</b> <span style="color: #15803d; font-weight: bold;">✅ ĐẠT 3/3 LƯỢT (≥ 9.0đ)</span></div>
+        <div><b>Điểm cao nhất:</b> <span id="print-best-score" style="color: #0267B1; font-weight: bold;">...</span></div>
+        <div><b>Tổng số lượt / Vi phạm:</b> <span id="print-total-stats">...</span></div>
+      </div>
+
+      <table class="print-history-table">
+        <thead>
+          <tr>
+            <th>Lượt #</th>
+            <th>Thời gian nộp</th>
+            <th>Thời lượng</th>
+            <th>Điểm số</th>
+            <th>Số câu đúng</th>
+            <th>Vi phạm</th>
+            <th>Kết quả</th>
+          </tr>
+        </thead>
+        <tbody id="print-history-body"></tbody>
+      </table>
+    </div>
+
+    <!-- DANH SÁCH 20 CÂU HỎI TRẮC NGHIỆM (RENDER ĐỘNG KHI BẮT ĐẦU LƯỢT) -->
+    <div id="quiz-active-workspace" style="display: none;">
+      <div id="quiz-list" class="quiz-list"></div>
+
+      <!-- THANH ĐIỀU KHIỂN CUỐI TRANG -->
+      <div class="bottom-submit-card no-print">
+        <div class="bottom-submit-header">
+          <div class="submit-header-icon">🏁</div>
+          <div>
+            <h3>Hoàn Thành Lượt Làm Bài Trắc Nghiệm</h3>
+            <p>Phải trả lời đầy đủ 20/20 câu hỏi trước khi nộp bài. Đạt ≥ 9.0 điểm (≥ 18 câu đúng) sẽ được tính +1 lượt đạt mục tiêu.</p>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-info">
+            <span>Tiến độ trả lời lượt hiện tại:</span>
+            <strong id="progress-text">0 / 20 câu (0%)</strong>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="bottom-btn-group">
+          <button class="btn btn-primary btn-lg" id="btn-submit-bottom" onclick="gradeQuiz(true)">
+            <span>🔍</span> NỘP BÀI &amp; CHẤM ĐIỂM
+          </button>
+          <button class="btn btn-primary btn-lg" id="btn-next-attempt-bottom" onclick="startNewAttempt()" style="display: none; background-color: #0f172a;">
+            <span>🔁</span> LÀM LƯỢT TIẾP THEO
+          </button>
+          <button class="btn btn-export btn-lg btn-locked" id="btn-export-pdf-bottom" onclick="exportPDF()">
+            <span>🔒</span> XUẤT FILE PDF
+          </button>
+          <button class="btn btn-outline" onclick="scrollToTop()">
+            <span>⬆</span> Về đầu trang
+          </button>
+        </div>
+
+        <div id="quiz-result-box-bottom" class="result-box" style="display: none; margin-top: 18px;">
+          <div class="result-score-tag" id="score-badge-bottom">Điểm: --/10</div>
+          <div class="result-details">
+            <h4 id="score-title-bottom">Kết quả lượt làm bài</h4>
+            <p id="score-desc-bottom">Đang tải kết quả...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- KẾT THÚC TAB 1 -->
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: THỰC HÀNH LẬP TRÌNH (12 BÀI TẬP SGK)                           -->
+  <!-- ===================================================================== -->
+  <div id="tab-content-practice" class="tab-pane">
+    
+  <!-- ACTION BAR HƯỚNG DẪN -->
+  <div class="action-bar">
+    <div class="action-bar-text">
+      ✍️ <strong>Yêu cầu thực hành:</strong> Học sinh tự gõ lại từng dòng lệnh vào khung soạn thảo của <a href="https://pythononline.net" target="_blank" style="color: #0267B1; font-weight: bold; text-decoration: underline;">pythononline.net ↗</a> để rèn luyện kỹ năng viết biểu thức lôgic và cấu trúc rẽ nhánh <code>if / else</code>, sau đó bấm <span style="background: #16a34a; color: #fff; padding: 1px 7px; border-radius: 3px; font-weight: bold;">Run</span> để kiểm tra kết quả.
+    </div>
+    <a href="https://pythononline.net" target="_blank" class="btn-ide">
+      🌐 Mở IDE pythononline.net ↗
+    </a>
+  </div>
+
+  <!-- PHẦN 1: BIỂU THỨC LÔGIC & CÁC PHÉP TOÁN LÔGIC -->
+  <div class="section-title">Phần 1: Biểu thức Lôgic &amp; Phép toán Lôgic (SGK Trang 101 – 102)</div>
+
+  <!-- VÍ DỤ 1 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Mục 1 - SGK Trang 101</span>
+        <h2>Ví dụ 1: Nhận biết kiểu lôgic và các phép so sánh trong Python</h2>
+      </div>
+    </div>
+    <div class="card-desc">Các phép so sánh (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) trả về kết quả kiểu <code>bool</code> (<code>True</code> hoặc <code>False</code>). Chú ý phép so sánh xâu phân biệt chữ hoa và chữ thường.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 vi_du_1_so_sanh.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-comment"># Gán đồng thời 3 biến a, b, s</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-var">a</span><span class="c-op">,</span> <span class="c-var">b</span><span class="c-op">,</span> <span class="c-var">s</span> <span class="c-op">=</span> <span class="c-num">10</span><span class="c-op">,</span> <span class="c-num">2</span><span class="c-op">,</span> <span class="c-str">"Number"</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"a &gt; 10 là:"</span><span class="c-op">,</span> <span class="c-var">a</span> <span class="c-op">&gt;</span> <span class="c-num">10</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"b &lt; 3 là:"</span><span class="c-op">,</span> <span class="c-var">b</span> <span class="c-op">&lt;</span> <span class="c-num">3</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">6</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"s == 'number' là:"</span><span class="c-op">,</span> <span class="c-var">s</span> <span class="c-op">==</span> <span class="c-str">"number"</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">7</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"s != 'number' là:"</span><span class="c-op">,</span> <span class="c-var">s</span> <span class="c-op">!=</span> <span class="c-str">"number"</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ KẾT QUẢ XUẤT RA MÀN HÌNH (OUTPUT):</div>
+      <div class="terminal-content">a &gt; 10 là: False
+b &lt; 3 là: True
+s == 'number' là: False
+s != 'number' là: True</div>
+    </div>
+    <div class="note-box">💡 <strong>Bảng phép so sánh trong Python:</strong> <code>&lt;</code> (nhỏ hơn), <code>&lt;=</code> (nhỏ hơn hoặc bằng), <code>&gt;</code> (lớn hơn), <code>&gt;=</code> (lớn hơn hoặc bằng), <code>==</code> (bằng nhau), <code>!=</code> (khác nhau).</div>
+  </div>
+
+  <!-- VÍ DỤ 2 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Mục 1 - SGK Trang 102</span>
+        <h2>Ví dụ 2: Các phép toán trên kiểu lôgic (<code>and</code>, <code>or</code>, <code>not</code>)</h2>
+      </div>
+    </div>
+    <div class="card-desc">Thực hành tính giá trị các biến lôgic <code>b</code>, <code>c</code>, <code>a</code> bằng cách kết hợp nhiều biểu thức so sánh thông qua các toán tử <code>and</code> (và), <code>or</code> (hoặc), <code>not</code> (phủ định).</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 vi_du_2_logic_ops.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-comment"># Khởi tạo giá trị x, y, z như ví dụ SGK Trang 102</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-var">x</span><span class="c-op">,</span> <span class="c-var">y</span><span class="c-op">,</span> <span class="c-var">z</span> <span class="c-op">=</span> <span class="c-num">10</span><span class="c-op">,</span> <span class="c-num">5</span><span class="c-op">,</span> <span class="c-num">9</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-var">b</span> <span class="c-op">=</span> <span class="c-var">x</span> <span class="c-op">&lt;</span> <span class="c-num">11</span> <span class="c-keyword">and</span> <span class="c-var">z</span> <span class="c-op">&gt;</span> <span class="c-num">5</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content"><span class="c-var">c</span> <span class="c-op">=</span> <span class="c-var">x</span> <span class="c-op">&gt;</span> <span class="c-num">15</span> <span class="c-keyword">or</span> <span class="c-var">y</span> <span class="c-op">&lt;</span> <span class="c-num">9</span></span></div>
+<div class="code-line"><span class="line-num">6</span><span class="line-content"><span class="c-var">a</span> <span class="c-op">=</span> <span class="c-keyword">not</span> <span class="c-var">b</span></span></div>
+<div class="code-line"><span class="line-num">7</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">8</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"b ="</span><span class="c-op">,</span> <span class="c-var">b</span><span class="c-op">,</span> <span class="c-str">"| Kiểu:"</span><span class="c-op">,</span> <span class="c-func">type</span><span class="c-op">(</span><span class="c-var">b</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">9</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"c ="</span><span class="c-op">,</span> <span class="c-var">c</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">10</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"a ="</span><span class="c-op">,</span> <span class="c-var">a</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ KẾT QUẢ XUẤT RA MÀN HÌNH (OUTPUT):</div>
+      <div class="terminal-content">b = True | Kiểu: &lt;class 'bool'&gt;
+c = True
+a = False</div>
+    </div>
+  </div>
+
+  <!-- VÍ DỤ 3 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Câu hỏi mục 1 - SGK Trang 102</span>
+        <h2>Ví dụ 3: Kiểm tra giá trị <code>True / False</code> của biểu thức kết hợp số học</h2>
+      </div>
+    </div>
+    <div class="card-desc">Kiểm chứng lại câu hỏi củng cố trang 102: <code>a) 100%4 == 0</code> và <code>b) 111//5 != 20 or 20%3 != 0</code>.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 vi_du_3_cau_hoi_logic.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-comment"># Câu a) Kiểm tra 100 chia hết cho 4</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"a) 100 % 4 == 0 -&gt;"</span><span class="c-op">,</span> <span class="c-num">100</span> <span class="c-op">%</span> <span class="c-num">4</span> <span class="c-op">==</span> <span class="c-num">0</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-comment"># Câu b) So sánh thương nguyên và số dư kết hợp phép or</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"b) 111//5 != 20 or 20%3 != 0 -&gt;"</span><span class="c-op">,</span> <span class="c-num">111</span> <span class="c-op">//</span> <span class="c-num">5</span> <span class="c-op">!=</span> <span class="c-num">20</span> <span class="c-keyword">or</span> <span class="c-num">20</span> <span class="c-op">%</span> <span class="c-num">3</span> <span class="c-op">!=</span> <span class="c-num">0</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ KẾT QUẢ XUẤT RA MÀN HÌNH (OUTPUT):</div>
+      <div class="terminal-content">a) 100 % 4 == 0 -&gt; True
+b) 111//5 != 20 or 20%3 != 0 -&gt; True</div>
+    </div>
+  </div>
+
+  <!-- PHẦN 2: CÂU LỆNH RẼ NHÁNH IF -->
+  <div class="section-title">Phần 2: Cấu trúc câu lệnh rẽ nhánh IF (SGK Trang 102 – 103)</div>
+
+  <!-- VÍ DỤ 4 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Hoạt động 2 - SGK Trang 102</span>
+        <h2>Ví dụ 4: Câu lệnh rẽ nhánh <code>if</code> dạng thiếu</h2>
+      </div>
+    </div>
+    <div class="card-desc">Cú pháp: <code>if &lt;điều kiện&gt;:</code> kết thúc bằng dấu hai chấm, khối lệnh bên dưới viết thụt vào thẳng hàng (1 tab hoặc 4 dấu cách). Nếu điều kiện đúng mới thực hiện khối lệnh.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 vi_du_4_if_thieu.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-comment"># Nhập một số tự nhiên n và kiểm tra nếu n &gt; 0</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-var">n</span> <span class="c-op">=</span> <span class="c-func">int</span><span class="c-op">(</span><span class="c-func">input</span><span class="c-op">(</span><span class="c-str">"Nhập số tự nhiên n: "</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-keyword">if</span> <span class="c-var">n</span> <span class="c-op">&gt;</span> <span class="c-num">0</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content">    <span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"n là số lớn hơn 0"</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ MÔ PHỎNG MÀN HÌNH CHẠY (OUTPUT &amp; INPUT):</div>
+      <div class="terminal-content"><span class="terminal-input-prompt">Nhập số tự nhiên n: </span><span class="terminal-user-input">15</span>
+n là số lớn hơn 0</div>
+    </div>
+  </div>
+
+  <!-- VÍ DỤ 5 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Mục 2 - SGK Trang 103</span>
+        <h2>Ví dụ 5: Câu lệnh rẽ nhánh <code>if - else</code> dạng đủ</h2>
+      </div>
+    </div>
+    <div class="card-desc">Tính và in ra giá trị tuyệt đối của hiệu hai số <code>|a - b|</code>. Chú ý <code>if</code> và <code>else</code> viết thẳng lề trái với nhau.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 vi_du_5_if_du.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-comment"># Nhập vào hai số nguyên a và b</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-var">a</span> <span class="c-op">=</span> <span class="c-func">int</span><span class="c-op">(</span><span class="c-func">input</span><span class="c-op">(</span><span class="c-str">"Nhập số a: "</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content"><span class="c-var">b</span> <span class="c-op">=</span> <span class="c-func">int</span><span class="c-op">(</span><span class="c-func">input</span><span class="c-op">(</span><span class="c-str">"Nhập số b: "</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content"><span class="c-keyword">if</span> <span class="c-var">a</span> <span class="c-op">&gt;</span> <span class="c-var">b</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">6</span><span class="line-content">    <span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Giá trị tuyệt đối hiệu là:"</span><span class="c-op">,</span> <span class="c-var">a</span> <span class="c-op">-</span> <span class="c-var">b</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">7</span><span class="line-content"><span class="c-keyword">else</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">8</span><span class="line-content">    <span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Giá trị tuyệt đối hiệu là:"</span><span class="c-op">,</span> <span class="c-var">b</span> <span class="c-op">-</span> <span class="c-var">a</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ MÔ PHỎNG MÀN HÌNH CHẠY (OUTPUT &amp; INPUT):</div>
+      <div class="terminal-content"><span class="terminal-input-prompt">Nhập số a: </span><span class="terminal-user-input">4</span>
+<span class="terminal-input-prompt">Nhập số b: </span><span class="terminal-user-input">9</span>
+Giá trị tuyệt đối hiệu là: 5</div>
+    </div>
+  </div>
+
+  <!-- VÍ DỤ 6 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Câu hỏi mục 2 - SGK Trang 103</span>
+        <h2>Ví dụ 6: Kiểm tra tính hợp lệ của dữ liệu đầu vào</h2>
+      </div>
+    </div>
+    <div class="card-desc">Yêu cầu nhập một số nguyên dương <code>k</code>; nếu người dùng nhập số âm hoặc số 0 (<code>k &lt;= 0</code>) thì cảnh báo lỗi.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 vi_du_6_kiem_tra_nhap.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-var">k</span> <span class="c-op">=</span> <span class="c-func">int</span><span class="c-op">(</span><span class="c-func">input</span><span class="c-op">(</span><span class="c-str">"Nhập một số nguyên dương: "</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-keyword">if</span> <span class="c-var">k</span> <span class="c-op">&lt;=</span> <span class="c-num">0</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content">    <span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Bạn nhập sai rồi!"</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ MÔ PHỎNG MÀN HÌNH CHẠY (OUTPUT &amp; INPUT):</div>
+      <div class="terminal-content"><span class="terminal-input-prompt">Nhập một số nguyên dương: </span><span class="terminal-user-input">-5</span>
+Bạn nhập sai rồi!</div>
+    </div>
+  </div>
+
+  <!-- PHẦN 3: THỰC HÀNH TRONG SGK -->
+  <div class="section-title">Phần 3: Thực hành Lệnh IF &amp; Bài toán thực tế (SGK Trang 103 – 104)</div>
+
+  <!-- THỰC HÀNH 1 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Thực hành Nhiệm vụ 1 - SGK Trang 103</span>
+        <h2>Bài 7: Kiểm tra số tự nhiên chẵn hay lẻ</h2>
+      </div>
+    </div>
+    <div class="card-desc">Viết chương trình nhập số tự nhiên <code>n</code> từ bàn phím, sử dụng phép toán chia lấy dư <code>n % 2</code> để thông báo số vừa nhập là chẵn hay lẻ.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 thuc_hanh_1_chan_le.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-var">n</span> <span class="c-op">=</span> <span class="c-func">int</span><span class="c-op">(</span><span class="c-func">input</span><span class="c-op">(</span><span class="c-str">"Nhập số tự nhiên n: "</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-keyword">if</span> <span class="c-var">n</span> <span class="c-op">%</span> <span class="c-num">2</span> <span class="c-op">==</span> <span class="c-num">0</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content">    <span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Số đã nhập là số chẵn."</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-keyword">else</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content">    <span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Số đã nhập là số lẻ."</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ MÔ PHỎNG MÀN HÌNH CHẠY (OUTPUT &amp; INPUT):</div>
+      <div class="terminal-content"><span class="terminal-input-prompt">Nhập số tự nhiên n: </span><span class="terminal-user-input">24</span>
+Số đã nhập là số chẵn.</div>
+    </div>
+  </div>
+
+  <!-- THỰC HÀNH 2 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Thực hành Nhiệm vụ 2 - SGK Trang 104</span>
+        <h2>Bài 8: Tính tiền điện sinh hoạt theo 3 bậc lũy kế</h2>
+      </div>
+    </div>
+    <div class="card-desc">Mức 0–50 kWh: <code>1.678</code> nghìn đ/kWh; Mức 51–100 kWh: <code>1.734</code> nghìn đ/kWh; Trên 100 kWh: <code>2.014</code> nghìn đ/kWh. Dùng lệnh <code>if - else</code> lồng nhau và hàm <code>round(t)</code> để làm tròn kết quả.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 thuc_hanh_2_tien_dien.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-var">k</span> <span class="c-op">=</span> <span class="c-func">float</span><span class="c-op">(</span><span class="c-func">input</span><span class="c-op">(</span><span class="c-str">"Nhập số kWh tiêu thụ điện nhà em: "</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-keyword">if</span> <span class="c-var">k</span> <span class="c-op">&lt;=</span> <span class="c-num">50</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content">    <span class="c-var">t</span> <span class="c-op">=</span> <span class="c-var">k</span> <span class="c-op">*</span> <span class="c-num">1.678</span></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-keyword">else</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content">    <span class="c-keyword">if</span> <span class="c-var">k</span> <span class="c-op">&lt;=</span> <span class="c-num">100</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">6</span><span class="line-content">        <span class="c-var">t</span> <span class="c-op">=</span> <span class="c-num">50</span><span class="c-op">*</span><span class="c-num">1.678</span> <span class="c-op">+</span> <span class="c-op">(</span><span class="c-var">k</span><span class="c-op">-</span><span class="c-num">50</span><span class="c-op">)</span><span class="c-op">*</span><span class="c-num">1.734</span></span></div>
+<div class="code-line"><span class="line-num">7</span><span class="line-content">    <span class="c-keyword">else</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">8</span><span class="line-content">        <span class="c-var">t</span> <span class="c-op">=</span> <span class="c-num">50</span><span class="c-op">*</span><span class="c-num">1.678</span> <span class="c-op">+</span> <span class="c-num">50</span><span class="c-op">*</span><span class="c-num">1.734</span> <span class="c-op">+</span> <span class="c-op">(</span><span class="c-var">k</span><span class="c-op">-</span><span class="c-num">100</span><span class="c-op">)</span><span class="c-op">*</span><span class="c-num">2.014</span></span></div>
+<div class="code-line"><span class="line-num">9</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Số tiền điện phải trả là:"</span><span class="c-op">,</span> <span class="c-func">round</span><span class="c-op">(</span><span class="c-var">t</span><span class="c-op">)</span><span class="c-op">,</span> <span class="c-str">"nghìn đồng"</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ MÔ PHỎNG MÀN HÌNH CHẠY (OUTPUT &amp; INPUT):</div>
+      <div class="terminal-content"><span class="terminal-input-prompt">Nhập số kWh tiêu thụ điện nhà em: </span><span class="terminal-user-input">120</span>
+Số tiền điện phải trả là: 211 nghìn đồng</div>
+    </div>
+  </div>
+
+  <!-- PHẦN 4: LUYỆN TẬP & VẬN DỤNG -->
+  <div class="section-title">Phần 4: Luyện tập &amp; Vận dụng (SGK Trang 104)</div>
+
+  <!-- LUYỆN TẬP 1 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Luyện tập 1 - SGK Trang 104</span>
+        <h2>Bài 9: Viết và kiểm thử biểu thức lôgic khoảng / đoạn</h2>
+      </div>
+    </div>
+    <div class="card-desc">Kiểm tra: a) <code>x</code> trong khoảng <code>(0; 10)</code>; b) <code>y</code> nằm ngoài đoạn <code>[1; 2]</code>; c) <code>z</code> nằm trong đoạn <code>[0; 1]</code> hoặc <code>[5; 10]</code>.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 luyen_tap_1_khoang_doan.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-var">x</span><span class="c-op">,</span> <span class="c-var">y</span><span class="c-op">,</span> <span class="c-var">z</span> <span class="c-op">=</span> <span class="c-num">5</span><span class="c-op">,</span> <span class="c-num">3.5</span><span class="c-op">,</span> <span class="c-num">7</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content"><span class="c-comment"># a) Số x nằm trong khoảng (0; 10)</span></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"a) x thuộc (0; 10):"</span><span class="c-op">,</span> <span class="c-var">x</span> <span class="c-op">&gt;</span> <span class="c-num">0</span> <span class="c-keyword">and</span> <span class="c-var">x</span> <span class="c-op">&lt;</span> <span class="c-num">10</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">6</span><span class="line-content"><span class="c-comment"># b) Số y nằm ngoài đoạn [1; 2]</span></span></div>
+<div class="code-line"><span class="line-num">7</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"b) y ngoài [1; 2]:"</span><span class="c-op">,</span> <span class="c-var">y</span> <span class="c-op">&lt;</span> <span class="c-num">1</span> <span class="c-keyword">or</span> <span class="c-var">y</span> <span class="c-op">&gt;</span> <span class="c-num">2</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">8</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">9</span><span class="line-content"><span class="c-comment"># c) Số z nằm trong đoạn [0; 1] hoặc [5; 10]</span></span></div>
+<div class="code-line"><span class="line-num">10</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"c) z thuộc [0;1] U [5;10]:"</span><span class="c-op">,</span> <span class="c-op">(</span><span class="c-var">z</span> <span class="c-op">&gt;=</span> <span class="c-num">0</span> <span class="c-keyword">and</span> <span class="c-var">z</span> <span class="c-op">&lt;=</span> <span class="c-num">1</span><span class="c-op">)</span> <span class="c-keyword">or</span> <span class="c-op">(</span><span class="c-var">z</span> <span class="c-op">&gt;=</span> <span class="c-num">5</span> <span class="c-keyword">and</span> <span class="c-var">z</span> <span class="c-op">&lt;=</span> <span class="c-num">10</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ KẾT QUẢ XUẤT RA MÀN HÌNH (OUTPUT):</div>
+      <div class="terminal-content">a) x thuộc (0; 10): True
+b) y ngoài [1; 2]: True
+c) z thuộc [0;1] U [5;10]: True</div>
+    </div>
+  </div>
+
+  <!-- LUYỆN TẬP 2 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Luyện tập 2 - SGK Trang 104</span>
+        <h2>Bài 10: Tìm giá trị <code>m, n</code> thỏa mãn biểu thức chia hết</h2>
+      </div>
+    </div>
+    <div class="card-desc">Thử nghiệm các cặp giá trị <code>m, n</code> để ba biểu thức lôgic (a, b, c) đều trả về <code>True</code>.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 luyen_tap_2_chia_het.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-comment"># Ví dụ: m = 100, n = 12 (hoặc thử thay các số khác)</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-var">m</span> <span class="c-op">=</span> <span class="c-num">100</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content"><span class="c-var">n</span> <span class="c-op">=</span> <span class="c-num">12</span></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"a) 100%m==0 and n%5!=0 -&gt;"</span><span class="c-op">,</span> <span class="c-num">100</span> <span class="c-op">%</span> <span class="c-var">m</span> <span class="c-op">==</span> <span class="c-num">0</span> <span class="c-keyword">and</span> <span class="c-var">n</span> <span class="c-op">%</span> <span class="c-num">5</span> <span class="c-op">!=</span> <span class="c-num">0</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">6</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"b) m%100==0 and m%400!=0 -&gt;"</span><span class="c-op">,</span> <span class="c-var">m</span> <span class="c-op">%</span> <span class="c-num">100</span> <span class="c-op">==</span> <span class="c-num">0</span> <span class="c-keyword">and</span> <span class="c-var">m</span> <span class="c-op">%</span> <span class="c-num">400</span> <span class="c-op">!=</span> <span class="c-num">0</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">7</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"c) n%3==0 or (n%3!=0 and n%4==0) -&gt;"</span><span class="c-op">,</span> <span class="c-var">n</span> <span class="c-op">%</span> <span class="c-num">3</span> <span class="c-op">==</span> <span class="c-num">0</span> <span class="c-keyword">or</span> <span class="c-op">(</span><span class="c-var">n</span> <span class="c-op">%</span> <span class="c-num">3</span> <span class="c-op">!=</span> <span class="c-num">0</span> <span class="c-keyword">and</span> <span class="c-var">n</span> <span class="c-op">%</span> <span class="c-num">4</span> <span class="c-op">==</span> <span class="c-num">0</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ KẾT QUẢ XUẤT RA MÀN HÌNH (OUTPUT):</div>
+      <div class="terminal-content">a) 100%m==0 and n%5!=0 -&gt; True
+b) m%100==0 and m%400!=0 -&gt; True
+c) n%3==0 or (n%3!=0 and n%4==0) -&gt; True</div>
+    </div>
+  </div>
+
+  <!-- VẬN DỤNG 1 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Vận dụng 1 - SGK Trang 104</span>
+        <h2>Bài 11: Tính tiền mua cam tại siêu thị</h2>
+      </div>
+    </div>
+    <div class="card-desc">Nếu khối lượng cam mua dưới <code>5 kg</code> thì giá <code>12 000 đồng/kg</code>; từ <code>5 kg</code> trở lên thì giá <code>10 000 đồng/kg</code>.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 van_dung_1_mua_cam.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-var">kg</span> <span class="c-op">=</span> <span class="c-func">float</span><span class="c-op">(</span><span class="c-func">input</span><span class="c-op">(</span><span class="c-str">"Nhập khối lượng cam muốn mua (kg): "</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-keyword">if</span> <span class="c-var">kg</span> <span class="c-op">&lt;</span> <span class="c-num">5</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content">    <span class="c-var">tien</span> <span class="c-op">=</span> <span class="c-var">kg</span> <span class="c-op">*</span> <span class="c-num">12000</span></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-keyword">else</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content">    <span class="c-var">tien</span> <span class="c-op">=</span> <span class="c-var">kg</span> <span class="c-op">*</span> <span class="c-num">10000</span></span></div>
+<div class="code-line"><span class="line-num">6</span><span class="line-content"><span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Số tiền phải trả là:"</span><span class="c-op">,</span> <span class="c-func">int</span><span class="c-op">(</span><span class="c-var">tien</span><span class="c-op">)</span><span class="c-op">,</span> <span class="c-str">"đồng"</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ MÔ PHỎNG MÀN HÌNH CHẠY (OUTPUT &amp; INPUT):</div>
+      <div class="terminal-content"><span class="terminal-input-prompt">Nhập khối lượng cam muốn mua (kg): </span><span class="terminal-user-input">6</span>
+Số tiền phải trả là: 60000 đồng</div>
+    </div>
+  </div>
+
+  <!-- VẬN DỤNG 2 -->
+  <div class="example-card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-badge">Vận dụng 2 - SGK Trang 104</span>
+        <h2>Bài 12: Chương trình kiểm tra Năm nhuận</h2>
+      </div>
+    </div>
+    <div class="card-desc">Năm <code>n</code> là năm nhuận nếu <code>n</code> chia hết cho 400 hoặc <code>n</code> chia hết cho 4 đồng thời không chia hết cho 100.</div>
+    <div class="vscode-window">
+      <div class="vscode-header">
+        <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <div class="vscode-tab">🐍 van_dung_2_nam_nhuan.py</div>
+        <span class="vscode-tag">✍️ Tự gõ code</span>
+      </div>
+      <div class="vscode-body">
+<div class="code-line"><span class="line-num">1</span><span class="line-content"><span class="c-var">n</span> <span class="c-op">=</span> <span class="c-func">int</span><span class="c-op">(</span><span class="c-func">input</span><span class="c-op">(</span><span class="c-str">"Nhập số năm n: "</span><span class="c-op">)</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">2</span><span class="line-content"><span class="c-keyword">if</span> <span class="c-var">n</span> <span class="c-op">%</span> <span class="c-num">400</span> <span class="c-op">==</span> <span class="c-num">0</span> <span class="c-keyword">or</span> <span class="c-op">(</span><span class="c-var">n</span> <span class="c-op">%</span> <span class="c-num">4</span> <span class="c-op">==</span> <span class="c-num">0</span> <span class="c-keyword">and</span> <span class="c-var">n</span> <span class="c-op">%</span> <span class="c-num">100</span> <span class="c-op">!=</span> <span class="c-num">0</span><span class="c-op">)</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">3</span><span class="line-content">    <span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Năm"</span><span class="c-op">,</span> <span class="c-var">n</span><span class="c-op">,</span> <span class="c-str">"là năm nhuận."</span><span class="c-op">)</span></span></div>
+<div class="code-line"><span class="line-num">4</span><span class="line-content"><span class="c-keyword">else</span><span class="c-op">:</span></span></div>
+<div class="code-line"><span class="line-num">5</span><span class="line-content">    <span class="c-func">print</span><span class="c-op">(</span><span class="c-str">"Năm"</span><span class="c-op">,</span> <span class="c-var">n</span><span class="c-op">,</span> <span class="c-str">"không phải là năm nhuận."</span><span class="c-op">)</span></span></div>
+      </div>
+    </div>
+    <div class="terminal-box">
+      <div class="terminal-header">&gt;_ MÔ PHỎNG MÀN HÌNH CHẠY (OUTPUT &amp; INPUT):</div>
+      <div class="terminal-content"><span class="terminal-input-prompt">Nhập số năm n: </span><span class="terminal-user-input">2024</span>
+Năm 2024 là năm nhuận.</div>
+    </div>
+  </div>
+
+  </div> <!-- KẾT THÚC TAB 2 -->
+
+</div> <!-- END CONTAINER -->
+
+<!-- OVERLAY CẢNH BÁO VI PHẠM CHUYỂN TAB / THOÁT TOÀN MÀN HÌNH -->
+<div id="violation-overlay" class="security-overlay no-print">
+  <div class="security-modal">
+    <div class="security-modal-icon">🚨</div>
+    <h2 id="violation-modal-title">CẢNH BÁO VI PHẠM QUY CHẾ PHÒNG THI!</h2>
+    <div class="violation-counter-pill" id="violation-modal-count">Vi phạm lần 1 / 3</div>
+    <p id="violation-modal-desc">Hệ thống phát hiện bạn đã rời khỏi màn hình làm bài. Vi phạm đủ 3 lần sẽ tự động hủy lượt làm bài này (0 điểm).</p>
+    <button class="btn btn-primary btn-lg" id="violation-action-btn" onclick="resumeFullscreen()">
+      <span>🔒</span> Quay lại Toàn màn hình &amp; Tiếp tục làm bài
+    </button>
+  </div>
+</div>
+
+<!-- OVERLAY KHÓA KHI PHÁT HIỆN MỞ INSPECT / DEVTOOLS -->
+<div id="devtools-lock-screen" class="security-overlay no-print">
+  <div class="security-modal" style="border-top-color: #991b1b;">
+    <div class="security-modal-icon">⛔</div>
+    <h2>PHÁT HIỆN CÔNG CỤ KIỂM TRA (INSPECT / DEVTOOLS)</h2>
+    <p>Trang học liệu đang được bảo vệ chống xem mã nguồn và chống gian lận. Vui lòng <strong>đóng hoàn toàn cửa sổ Inspect / Developer Tools</strong> rồi tải lại trang để tiếp tục.</p>
+    <button class="btn btn-primary" onclick="location.reload()">
+      <span>🔄</span> Tôi đã đóng DevTools — Tải lại trang
+    </button>
+  </div>
+</div>
+
+<!-- THANH ĐIỀU KHIỂN NỔI CỐ ĐỊNH Ở ĐÁY MÀN HÌNH -->
+<div id="sticky-quiz-bar" class="sticky-quiz-bar no-print hidden">
+  <div class="sticky-stat">
+    <span class="sticky-badge" id="sticky-progress-badge">0/20</span>
+    <span class="sticky-label">câu đã chọn</span>
+  </div>
+  <div class="sticky-buttons">
+    <button class="sticky-btn sticky-btn-submit" onclick="gradeQuiz(true)" title="Nộp bài và chấm điểm">
+      <span>🔍</span> Nộp bài
+    </button>
+    <button class="sticky-btn sticky-btn-pdf btn-locked" id="sticky-btn-pdf" onclick="exportPDF()" title="Xuất bài làm ra file PDF">
+      <span>🔒</span> PDF (0/3)
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // =========================================================================
+  // 1. GIẢI MÃ NGÂN HÀNG CÂU HỎI & CẤU HÌNH LƯU TRỮ LOCAL STORAGE
+  // =========================================================================
+  const BANK_B64 = "W3siaWQiOiAxLCAiYmFkZ2UiOiAiTeG7pWMgMSAtIFNHSyBUci4xMDEiLCAidGV4dCI6ICJUcm9uZyBuZ8O0biBuZ+G7ryBs4bqtcCB0csOsbmggUHl0aG9uLCBraeG7g3UgZOG7ryBsaeG7h3UgbMO0Z2ljICg8Y29kZT5ib29sPC9jb2RlPikgY2jhu4kgbmjhuq1uIGhhaSBnacOhIHRy4buLIG7DoG8gc2F1IMSRw6J5PyIsICJvcHRpb25zIjogWyI8Y29kZT4wPC9jb2RlPiB2w6AgPGNvZGU+MTwvY29kZT4iLCAiPGNvZGU+VHJ1ZTwvY29kZT4gdsOgIDxjb2RlPkZhbHNlPC9jb2RlPiIsICI8Y29kZT5cIlRydWVcIjwvY29kZT4gdsOgIDxjb2RlPlwiRmFsc2VcIjwvY29kZT4iLCAiPGNvZGU+WWVzPC9jb2RlPiB2w6AgPGNvZGU+Tm88L2NvZGU+Il0sICJjb3JyZWN0SW5kZXgiOiAxLCAiZXhwbGFpbiI6ICJLaeG7g3UgZOG7ryBsaeG7h3UgbMO0Z2ljIChib29sKSB0cm9uZyBQeXRob24gY2jhu4kgY8OzIGhhaSBnacOhIHRy4buLIGR1eSBuaOG6pXQgbMOgIDxjb2RlPlRydWU8L2NvZGU+ICjEkcO6bmcpIHbDoCA8Y29kZT5GYWxzZTwvY29kZT4gKHNhaSksIHZp4bq/dCBob2EgY2jhu68gY8OhaSDEkeG6p3UgdsOgIGtow7RuZyDEkeG6t3QgdHJvbmcgZOG6pXUgbmjDoXkuIn0sIHsiaWQiOiAyLCAiYmFkZ2UiOiAiTeG7pWMgMSAtIFNHSyBUci4xMDEiLCAidGV4dCI6ICJUcm9uZyBQeXRob24sIHBow6lwIHRvw6FuIGTDuW5nIMSR4buDIHNvIHPDoW5oIDxzdHJvbmc+YuG6sW5nIG5oYXU8L3N0cm9uZz4gZ2nhu69hIGhhaSBnacOhIHRy4buLIHPhu5EgaG/hurdjIHjDonUga8O9IHThu7EgbMOgIGvDvSBoaeG7h3UgbsOgbz8iLCAib3B0aW9ucyI6IFsiPGNvZGU+PTwvY29kZT4iLCAiPGNvZGU+PT08L2NvZGU+IiwgIjxjb2RlPj09PTwvY29kZT4iLCAiPGNvZGU+IT08L2NvZGU+Il0sICJjb3JyZWN0SW5kZXgiOiAxLCAiZXhwbGFpbiI6ICJE4bqldSA8Y29kZT49PC9jb2RlPiBsw6AgcGjDqXAgZ8OhbiBnacOhIHRy4buLIGNobyBiaeG6v24sIGPDsm4gcGjDqXAgc28gc8OhbmggYuG6sW5nIG5oYXUgdHJvbmcgUHl0aG9uIGzDoCBk4bqldSA8Y29kZT49PTwvY29kZT4uIn0sIHsiaWQiOiAzLCAiYmFkZ2UiOiAiTeG7pWMgMSAtIFNHSyBUci4xMDEiLCAidGV4dCI6ICJUcm9uZyBQeXRob24sIHBow6lwIHRvw6FuIGTDuW5nIMSR4buDIHNvIHPDoW5oIDxzdHJvbmc+a2jDoWMgbmhhdTwvc3Ryb25nPiBsw6Aga8O9IGhp4buHdSBuw6BvPyIsICJvcHRpb25zIjogWyI8Y29kZT4mbHQ7Jmd0OzwvY29kZT4iLCAiPGNvZGU+PS89PC9jb2RlPiIsICI8Y29kZT4hPTwvY29kZT4iLCAiPGNvZGU+bm90PTwvY29kZT4iXSwgImNvcnJlY3RJbmRleCI6IDIsICJleHBsYWluIjogIlRyb25nIFB5dGhvbiwgcGjDqXAgc28gc8Ohbmgga2jDoWMgbmhhdSDEkcaw4bujYyBrw70gaGnhu4d1IGLhurFuZyA8Y29kZT4hPTwvY29kZT4uIn0sIHsiaWQiOiA0LCAiYmFkZ2UiOiAiSG/huqF0IMSR4buZbmcgMSAtIFRyLjEwMSIsICJ0ZXh0IjogIkJp4buDdSB0aOG7qWMgbsOgbyBzYXUgxJHDonkgPHN0cm9uZz5LSMOUTkcgUEjhuqJJPC9zdHJvbmc+IGzDoCBiaeG7g3UgdGjhu6ljIGzDtGdpYyDEkeG7gyDEkeG6t3QgdsOgbyB24buLIHRyw60gPGNvZGU+Jmx0O8SRaeG7gXUga2nhu4duJmd0OzwvY29kZT4gY+G7p2EgY8OidSBs4buHbmggcuG6vSBuaMOhbmg/IiwgIm9wdGlvbnMiOiBbIjxjb2RlPm0sIG4gPSAxLCAyPC9jb2RlPiIsICI8Y29kZT5hICsgYiAmZ3Q7IDE8L2NvZGU+IiwgIjxjb2RlPmEgKiBiICZsdDsgYSArIGI8L2NvZGU+IiwgIjxjb2RlPjEyICsgMTUgJmd0OyAyICogMTM8L2NvZGU+Il0sICJjb3JyZWN0SW5kZXgiOiAwLCAiZXhwbGFpbiI6ICI8Y29kZT5tLCBuID0gMSwgMjwvY29kZT4gbMOgIGPDonUgbOG7h25oIGfDoW4gxJHhu5NuZyB0aOG7nWkgaGFpIGJp4bq/biwga2jDtG5nIHRy4bqjIHbhu4EgZ2nDoSB0cuG7iyDEkcO6bmcvc2FpICg8Y29kZT5UcnVlL0ZhbHNlPC9jb2RlPikgbsOqbiBraMO0bmcgcGjhuqNpIGJp4buDdSB0aOG7qWMgbMO0Z2ljLiJ9LCB7ImlkIjogNSwgImJhZGdlIjogIlbDrSBk4bulIC0gU0dLIFRyLjEwMSIsICJ0ZXh0IjogIkNobyBs4buHbmggZ8OhbiA8Y29kZT5hLCBiLCBzID0gMTAsIDIsIFwiTnVtYmVyXCI8L2NvZGU+LiBLaGkgdGjhu7FjIGhp4buHbiBiaeG7g3UgdGjhu6ljIHNvIHPDoW5oIDxjb2RlPnMgPT0gXCJudW1iZXJcIjwvY29kZT4sIGvhur90IHF14bqjIHRy4bqjIHbhu4EgbMOgIGfDrD8iLCAib3B0aW9ucyI6IFsiPGNvZGU+VHJ1ZTwvY29kZT4iLCAiPGNvZGU+RmFsc2U8L2NvZGU+IiwgIjxjb2RlPlwiTnVtYmVyXCI8L2NvZGU+IiwgIkLDoW8gbOG7l2kgY8O6IHBow6FwIDxjb2RlPlN5bnRheEVycm9yPC9jb2RlPiJdLCAiY29ycmVjdEluZGV4IjogMSwgImV4cGxhaW4iOiAiUHl0aG9uIHBow6JuIGJp4buHdCBjaOG7ryBob2EgdsOgIGNo4buvIHRoxrDhu51uZy4gWMOidSA8Y29kZT5cIk51bWJlclwiPC9jb2RlPiAoY2jhu68gTiBob2EpIGtow6FjIHbhu5tpIHjDonUgPGNvZGU+XCJudW1iZXJcIjwvY29kZT4gKGNo4buvIG4gdGjGsOG7nW5nKSwgZG8gxJHDsyBr4bq/dCBxdeG6oyBsw6AgPGNvZGU+RmFsc2U8L2NvZGU+LiJ9LCB7ImlkIjogNiwgImJhZGdlIjogIkLhuqNuZyBwaMOpcCB0b8OhbiAtIFRyLjEwMiIsICJ0ZXh0IjogIlRoZW8gYuG6o25nIGNow6JuIHRy4buLIGPhu6dhIHBow6lwIHRvw6FuIGzDtGdpYyA8Y29kZT5hbmQ8L2NvZGU+LCBiaeG7g3UgdGjhu6ljIDxjb2RlPlggYW5kIFk8L2NvZGU+IGNobyBnacOhIHRy4buLIDxjb2RlPlRydWU8L2NvZGU+IGtoaSBuw6BvPyIsICJvcHRpb25zIjogWyJDaOG7iSBj4bqnbiDDrXQgbmjhuqV0IG3hu5l0IHRyb25nIGhhaSBiaeG7g3UgdGjhu6ljIDxjb2RlPlg8L2NvZGU+IGhv4bq3YyA8Y29kZT5ZPC9jb2RlPiBsw6AgPGNvZGU+VHJ1ZTwvY29kZT4iLCAiQ+G6oyBoYWkgYmnhu4N1IHRo4bupYyA8Y29kZT5YPC9jb2RlPiB2w6AgPGNvZGU+WTwvY29kZT4gxJHhu4F1IGPDsyBnacOhIHRy4buLIDxjb2RlPlRydWU8L2NvZGU+IiwgIktoaSA8Y29kZT5YPC9jb2RlPiBsw6AgPGNvZGU+VHJ1ZTwvY29kZT4gdsOgIDxjb2RlPlk8L2NvZGU+IGzDoCA8Y29kZT5GYWxzZTwvY29kZT4iLCAiQ+G6oyBoYWkgYmnhu4N1IHRo4bupYyA8Y29kZT5YPC9jb2RlPiB2w6AgPGNvZGU+WTwvY29kZT4gxJHhu4F1IGPDsyBnacOhIHRy4buLIDxjb2RlPkZhbHNlPC9jb2RlPiJdLCAiY29ycmVjdEluZGV4IjogMSwgImV4cGxhaW4iOiAiUGjDqXAgdG/DoW4gPGNvZGU+YW5kPC9jb2RlPiAodsOgKSBjaOG7iSB0cuG6oyB24buBIDxjb2RlPlRydWU8L2NvZGU+IGtoaSBj4bqjIGhhaSB0b8OhbiBo4bqhbmcgPGNvZGU+WDwvY29kZT4gdsOgIDxjb2RlPlk8L2NvZGU+IMSR4buTbmcgdGjhu51pIGzDoCA8Y29kZT5UcnVlPC9jb2RlPi4ifSwgeyJpZCI6IDcsICJiYWRnZSI6ICJC4bqjbmcgcGjDqXAgdG/DoW4gLSBUci4xMDIiLCAidGV4dCI6ICJUaGVvIGLhuqNuZyBjaMOibiB0cuG7iyBj4bunYSBwaMOpcCB0b8OhbiBsw7RnaWMgPGNvZGU+b3I8L2NvZGU+LCBiaeG7g3UgdGjhu6ljIDxjb2RlPlggb3IgWTwvY29kZT4gY2hvIGdpw6EgdHLhu4sgPGNvZGU+RmFsc2U8L2NvZGU+IGtoaSBuw6BvPyIsICJvcHRpb25zIjogWyJLaGkgY+G6oyBoYWkgYmnhu4N1IHRo4bupYyA8Y29kZT5YPC9jb2RlPiB2w6AgPGNvZGU+WTwvY29kZT4gxJHhu4F1IGPDsyBnacOhIHRy4buLIDxjb2RlPkZhbHNlPC9jb2RlPiIsICJLaGkgbeG7mXQgYmnhu4N1IHRo4bupYyBsw6AgPGNvZGU+VHJ1ZTwvY29kZT4gdsOgIGJp4buDdSB0aOG7qWMgY8OybiBs4bqhaSBsw6AgPGNvZGU+RmFsc2U8L2NvZGU+IiwgIktoaSBj4bqjIGhhaSBiaeG7g3UgdGjhu6ljIDxjb2RlPlg8L2NvZGU+IHbDoCA8Y29kZT5ZPC9jb2RlPiDEkeG7gXUgY8OzIGdpw6EgdHLhu4sgPGNvZGU+VHJ1ZTwvY29kZT4iLCAiTHXDtG4gdHLhuqMgduG7gSA8Y29kZT5GYWxzZTwvY29kZT4gdHJvbmcgbeG7jWkgdHLGsOG7nW5nIGjhu6NwIl0sICJjb3JyZWN0SW5kZXgiOiAwLCAiZXhwbGFpbiI6ICJQaMOpcCB0b8OhbiA8Y29kZT5vcjwvY29kZT4gKGhv4bq3YykgY2jhu4kgdHLhuqMgduG7gSA8Y29kZT5GYWxzZTwvY29kZT4ga2hpIGPhuqMgPGNvZGU+WDwvY29kZT4gdsOgIDxjb2RlPlk8L2NvZGU+IMSR4buBdSBjw7MgZ2nDoSB0cuG7iyA8Y29kZT5GYWxzZTwvY29kZT4uIn0sIHsiaWQiOiA4LCAiYmFkZ2UiOiAiQuG6o25nIHBow6lwIHRvw6FuIC0gVHIuMTAyIiwgInRleHQiOiAiUGjDqXAgdG/DoW4gbMO0Z2ljIDxjb2RlPm5vdDwvY29kZT4gdGjhu7FjIGhp4buHbiBjaOG7qWMgbsSDbmcgcGjhu6cgxJHhu4tuaC4gR2nDoSB0cuG7iyBj4bunYSBiaeG7g3UgdGjhu6ljIDxjb2RlPm5vdCAoMTAgJmd0OyAzKTwvY29kZT4gbMOgIGfDrD8iLCAib3B0aW9ucyI6IFsiPGNvZGU+VHJ1ZTwvY29kZT4iLCAiPGNvZGU+RmFsc2U8L2NvZGU+IiwgIjxjb2RlPjEwPC9jb2RlPiIsICJCw6FvIGzhu5dpIGtp4buDdSBk4buvIGxp4buHdSJdLCAiY29ycmVjdEluZGV4IjogMSwgImV4cGxhaW4iOiAiVsOsIDxjb2RlPjEwICZndDsgMzwvY29kZT4gY8OzIGdpw6EgdHLhu4sgPGNvZGU+VHJ1ZTwvY29kZT4gbsOqbiBwaOG7pyDEkeG7i25oIGzhuqFpIDxjb2RlPm5vdCBUcnVlPC9jb2RlPiBjaG8ga+G6v3QgcXXhuqMgbMOgIDxjb2RlPkZhbHNlPC9jb2RlPi4ifSwgeyJpZCI6IDksICJiYWRnZSI6ICJWw60gZOG7pSAtIFNHSyBUci4xMDIiLCAidGV4dCI6ICJDaG8gxJFv4bqhbiBs4buHbmg6PGJyPjxjb2RlPngsIHksIHogPSAxMCwgNSwgOTwvY29kZT48YnI+PGNvZGU+YiA9IHggJmx0OyAxMSBhbmQgeiAmZ3Q7IDU8L2NvZGU+PGJyPjxjb2RlPmMgPSB4ICZndDsgMTUgb3IgeSAmbHQ7IDk8L2NvZGU+PGJyPjxjb2RlPmEgPSBub3QgYjwvY29kZT48YnI+R2nDoSB0cuG7iyBj4bunYSBjw6FjIGJp4bq/biA8Y29kZT5iLCBjLCBhPC9jb2RlPiBs4bqnbiBsxrDhu6N0IGzDoDoiLCAib3B0aW9ucyI6IFsiPGNvZGU+VHJ1ZSwgRmFsc2UsIEZhbHNlPC9jb2RlPiIsICI8Y29kZT5UcnVlLCBUcnVlLCBGYWxzZTwvY29kZT4iLCAiPGNvZGU+RmFsc2UsIFRydWUsIFRydWU8L2NvZGU+IiwgIjxjb2RlPlRydWUsIFRydWUsIFRydWU8L2NvZGU+Il0sICJjb3JyZWN0SW5kZXgiOiAxLCAiZXhwbGFpbiI6ICI8Y29kZT54ICZsdDsgMTE8L2NvZGU+ICjEkMO6bmcpIHbDoCA8Y29kZT56ICZndDsgNTwvY29kZT4gKMSQw7puZykgJnJBcnI7IDxjb2RlPmIgPSBUcnVlPC9jb2RlPi4gPGNvZGU+eCAmZ3Q7IDE1PC9jb2RlPiAoU2FpKSBob+G6t2MgPGNvZGU+eSAmbHQ7IDk8L2NvZGU+ICjEkMO6bmcpICZyQXJyOyA8Y29kZT5jID0gVHJ1ZTwvY29kZT4uIEN14buRaSBjw7luZyA8Y29kZT5hID0gbm90IFRydWUgPSBGYWxzZTwvY29kZT4uIn0sIHsiaWQiOiAxMCwgImJhZGdlIjogIkPDonUgaOG7j2kgLSBTR0sgVHIuMTAyIiwgInRleHQiOiAiQmnhu4N1IHRo4bupYyBsw7RnaWMgPGNvZGU+MTExIC8vIDUgIT0gMjAgb3IgMjAgJSAzICE9IDA8L2NvZGU+IHRy4bqjIHbhu4EgZ2nDoSB0cuG7iyBuw6BvPyIsICJvcHRpb25zIjogWyI8Y29kZT5UcnVlPC9jb2RlPiIsICI8Y29kZT5GYWxzZTwvY29kZT4iLCAiPGNvZGU+MjI8L2NvZGU+IiwgIjxjb2RlPjI8L2NvZGU+Il0sICJjb3JyZWN0SW5kZXgiOiAwLCAiZXhwbGFpbiI6ICJUYSBjw7MgPGNvZGU+MTExIC8vIDUgPSAyMiAhPSAyMDwvY29kZT4gbMOgIDxjb2RlPlRydWU8L2NvZGU+IHbDoCA8Y29kZT4yMCAlIDMgPSAyICE9IDA8L2NvZGU+IGzDoCA8Y29kZT5UcnVlPC9jb2RlPi4gVuG6rXkgPGNvZGU+VHJ1ZSBvciBUcnVlPC9jb2RlPiBjaG8ga+G6v3QgcXXhuqMgPGNvZGU+VHJ1ZTwvY29kZT4uIn0sIHsiaWQiOiAxMSwgImJhZGdlIjogIkx1eeG7h24gdOG6rXAgMWEgLSBUci4xMDQiLCAidGV4dCI6ICJCaeG7g3UgdGjhu6ljIGzDtGdpYyBuw6BvIHRyb25nIFB5dGhvbiBtw7QgdOG6oyDEkcO6bmcgxJFp4buBdSBraeG7h246IFwiU+G7kSA8Y29kZT54PC9jb2RlPiBu4bqxbSB0cm9uZyBraG/huqNuZyA8Y29kZT4oMDsgMTApPC9jb2RlPlwiPyIsICJvcHRpb25zIjogWyI8Y29kZT54ICZndDs9IDAgYW5kIHggJmx0Oz0gMTA8L2NvZGU+IiwgIjxjb2RlPnggJmd0OyAwIG9yIHggJmx0OyAxMDwvY29kZT4iLCAiPGNvZGU+eCAmZ3Q7IDAgYW5kIHggJmx0OyAxMDwvY29kZT4iLCAiPGNvZGU+eCAmbHQ7IDAgYW5kIHggJmd0OyAxMDwvY29kZT4iXSwgImNvcnJlY3RJbmRleCI6IDIsICJleHBsYWluIjogIktob+G6o25nIG3hu58gPGNvZGU+KDA7IDEwKTwvY29kZT4ga2jDtG5nIGzhuqV5IGhhaSDEkeG6p3UgbcO6dCAwIHbDoCAxMCwgxJHhu5NuZyB0aOG7nWkgcGjhuqNpIHRo4buPYSBtw6NuIGPhuqMgaGFpIMSRaeG7gXUga2nhu4duIG7Dqm4gdmnhur90IGzDoCA8Y29kZT54ICZndDsgMCBhbmQgeCAmbHQ7IDEwPC9jb2RlPi4ifSwgeyJpZCI6IDEyLCAiYmFkZ2UiOiAiTHV54buHbiB04bqtcCAxYiAtIFRyLjEwNCIsICJ0ZXh0IjogIkJp4buDdSB0aOG7qWMgbMO0Z2ljIG7DoG8gbcO0IHThuqMgxJHDum5nIMSRaeG7gXUga2nhu4duOiBcIlPhu5EgPGNvZGU+eTwvY29kZT4gbuG6sW0gbmdvw6BpIMSRb+G6oW4gPGNvZGU+WzE7IDJdPC9jb2RlPlwiPyIsICJvcHRpb25zIjogWyI8Y29kZT55ICZsdDsgMSBhbmQgeSAmZ3Q7IDI8L2NvZGU+IiwgIjxjb2RlPnkgJmx0Oz0gMSBvciB5ICZndDs9IDI8L2NvZGU+IiwgIjxjb2RlPnkgJmx0OyAxIG9yIHkgJmd0OyAyPC9jb2RlPiIsICI8Y29kZT55ICZndDsgMSBhbmQgeSAmbHQ7IDI8L2NvZGU+Il0sICJjb3JyZWN0SW5kZXgiOiAyLCAiZXhwbGFpbiI6ICJWw6wgxJFv4bqhbiA8Y29kZT5bMTsgMl08L2NvZGU+IGJhbyBn4buTbSBj4bqjIDEgdsOgIDIgbsOqbiBu4bqxbSBuZ2/DoGkgxJFv4bqhbiBuw6B5IHThu6ljIGzDoCBuaOG7jyBoxqFuIGjhurNuIDEgaG/hurdjIGzhu5tuIGjGoW4gaOG6s24gMjogPGNvZGU+eSAmbHQ7IDEgb3IgeSAmZ3Q7IDI8L2NvZGU+LiJ9LCB7ImlkIjogMTMsICJiYWRnZSI6ICJN4bulYyAyIC0gU0dLIFRyLjEwMiIsICJ0ZXh0IjogIlRyb25nIGPDuiBwaMOhcCBjw6J1IGzhu4duaCBy4bq9IG5ow6FuaCBk4bqhbmcgdGhp4bq/dSA8Y29kZT5pZiAmbHQ7xJFp4buBdSBraeG7h24mZ3Q7OjwvY29kZT4gY+G7p2EgUHl0aG9uLCBuZ2F5IHNhdSA8Y29kZT4mbHQ7xJFp4buBdSBraeG7h24mZ3Q7PC9jb2RlPiBi4bqvdCBideG7mWMgcGjhuqNpIGPDsyBrw70gdOG7sSBuw6BvPyIsICJvcHRpb25zIjogWyJE4bqldSBjaOG6pW0gcGjhuql5ICg8Y29kZT47PC9jb2RlPikiLCAiROG6pXUgaGFpIGNo4bqlbSAoPGNvZGU+OjwvY29kZT4pIiwgIlThu6sga2jDs2EgPGNvZGU+dGhlbjwvY29kZT4iLCAiQ+G6t3Agbmdv4bq3YyBuaOG7jW4gPGNvZGU+eyB9PC9jb2RlPiJdLCAiY29ycmVjdEluZGV4IjogMSwgImV4cGxhaW4iOiAiUHl0aG9uIHPhu60gZOG7pW5nIGThuqV1IGhhaSBjaOG6pW0gKDxjb2RlPjo8L2NvZGU+KSBuZ2F5IHNhdSBwaOG6p24gxJFp4buBdSBraeG7h24gY+G7p2EgPGNvZGU+aWY8L2NvZGU+IHbDoCA8Y29kZT5lbHNlPC9jb2RlPiwga2jDtG5nIGTDuW5nIHThu6sga2jDs2EgPGNvZGU+dGhlbjwvY29kZT4uIn0sIHsiaWQiOiAxNCwgImJhZGdlIjogIk3hu6VjIDIgLSBTR0sgVHIuMTAyLTEwMyIsICJ0ZXh0IjogIsSQaeG7g20gxJHhurdjIGJp4buHdCBj4bunYSBQeXRob24ga2hpIHZp4bq/dCA8Y29kZT4mbHQ7a2jhu5FpIGzhu4duaCZndDs8L2NvZGU+IGLDqm4gdHJvbmcgY8OidSBs4buHbmggcuG6vSBuaMOhbmggPGNvZGU+aWY8L2NvZGU+IGhv4bq3YyA8Y29kZT5lbHNlPC9jb2RlPiBsw6AgZ8OsPyIsICJvcHRpb25zIjogWyJDw6FjIGPDonUgbOG7h25oIHRyb25nIGto4buRaSBwaOG6o2kgxJHhurd0IHRyb25nIGPhurdwIGThuqV1IDxjb2RlPnsgfTwvY29kZT4iLCAiQ8OhYyBjw6J1IGzhu4duaCB0cm9uZyBraOG7kWkgcGjhuqNpIHZp4bq/dCBsw7lpIHbDoG8gbOG7gSBwaOG6o2kgdsOgIHRo4bqzbmcgaMOgbmcgKHRoxrDhu51uZyAxIHRhYiBob+G6t2MgNCBk4bqldSBjw6FjaCkiLCAiQ8OhYyBjw6J1IGzhu4duaCB0cm9uZyBraOG7kWkgcGjhuqNpIHZp4bq/dCB0csOqbiBjw7luZyBt4buZdCBkw7JuZyB24bubaSA8Y29kZT5pZjwvY29kZT4iLCAiQ8OhYyBjw6J1IGzhu4duaCB0cm9uZyBraOG7kWkgcGjhuqNpIGLhu41jIGdp4buvYSBj4bq3cCB04burIGtow7NhIDxjb2RlPmJlZ2luIC4uLiBlbmQ8L2NvZGU+Il0sICJjb3JyZWN0SW5kZXgiOiAxLCAiZXhwbGFpbiI6ICJQeXRob24gZMO5bmcgcXV5IHThuq9jIHRo4buldCBs4buBIChpbmRlbnRhdGlvbiDigJQgbeG6t2MgxJHhu4tuaCAxIHRhYiBob+G6t2MgNCBk4bqldSBjw6FjaCB0aOG6s25nIGjDoG5nKSDEkeG7gyBwaMOibiDEkeG7i25oIGto4buRaSBs4buHbmggdGh14buZYyBuaMOhbmggPGNvZGU+aWY8L2NvZGU+IGhv4bq3YyA8Y29kZT5lbHNlPC9jb2RlPi4ifSwgeyJpZCI6IDE1LCAiYmFkZ2UiOiAiTeG7pWMgMiAtIFNHSyBUci4xMDMiLCAidGV4dCI6ICJUcm9uZyBjw6J1IGzhu4duaCBy4bq9IG5ow6FuaCBk4bqhbmcgxJHhu6cgPGNvZGU+aWYgLi4uIGVsc2UgLi4uPC9jb2RlPiwgduG7iyB0csOtIGPEg24gbOG7gSBnaeG7r2EgdOG7qyBraMOzYSA8Y29kZT5pZjwvY29kZT4gdsOgIHThu6sga2jDs2EgPGNvZGU+ZWxzZTwvY29kZT4gcGjhuqNpIG5oxrAgdGjhur8gbsOgbz8iLCAib3B0aW9ucyI6IFsiVOG7qyBraMOzYSA8Y29kZT5lbHNlPC9jb2RlPiB2aeG6v3QgdGjhu6V0IHbDoG8gNCBk4bqldSBjw6FjaCBzbyB24bubaSA8Y29kZT5pZjwvY29kZT4iLCAiVOG7qyBraMOzYSA8Y29kZT5pZjwvY29kZT4gdsOgIDxjb2RlPmVsc2U8L2NvZGU+IHBo4bqjaSB2aeG6v3QgdGjhurNuZyBs4buBIHRyw6FpIHbhu5tpIG5oYXUiLCAiVOG7qyBraMOzYSA8Y29kZT5lbHNlPC9jb2RlPiB2aeG6v3QgdGjhurNuZyBow6BuZyB24bubaSA8Y29kZT4mbHQ7a2jhu5FpIGzhu4duaCAxJmd0OzwvY29kZT4iLCAiS2jDtG5nIGPhuqduIGPEg24gbOG7gSwgbWnhu4VuIGPDsyBk4bqldSBoYWkgY2jhuqVtIl0sICJjb3JyZWN0SW5kZXgiOiAxLCAiZXhwbGFpbiI6ICJUcm9uZyBj4bqldSB0csO6YyA8Y29kZT5pZiAtIGVsc2U8L2NvZGU+LCBoYWkgdOG7qyBraMOzYSA8Y29kZT5pZjwvY29kZT4gdsOgIDxjb2RlPmVsc2U8L2NvZGU+IHBo4bqjaSB2aeG6v3QgdGjhurNuZyBow6BuZyDhu58gbOG7gSB0csOhaSwgY8OybiBraOG7kWkgbOG7h25oIGLDqm4gdHJvbmcgbeG7l2kgbmjDoW5oIHZp4bq/dCBsw7lpIHbDoG8gdGjhurNuZyBow6BuZy4ifSwgeyJpZCI6IDE2LCAiYmFkZ2UiOiAiVsOtIGThu6UgLSBTR0sgVHIuMTAzIiwgInRleHQiOiAiQ2hvIMSRb+G6oW4gY2jGsMahbmcgdHLDrG5oIHTDrW5oIGdpw6EgdHLhu4sgdHV54buHdCDEkeG7kWkgY+G7p2EgaGnhu4d1IGhhaSBz4buROjxicj48Y29kZT5hLCBiID0gNCwgOTwvY29kZT48YnI+PGNvZGU+aWYgYSAmZ3Q7IGI6PC9jb2RlPjxicj48Y29kZT4mbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDtwcmludChhIC0gYik8L2NvZGU+PGJyPjxjb2RlPmVsc2U6PC9jb2RlPjxicj48Y29kZT4mbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDtwcmludChiIC0gYSk8L2NvZGU+PGJyPkvhur90IHF14bqjIGluIHJhIG3DoG4gaMOsbmggbMOgIGJhbyBuaGnDqnU/IiwgIm9wdGlvbnMiOiBbIjxjb2RlPi01PC9jb2RlPiIsICI8Y29kZT41PC9jb2RlPiIsICI8Y29kZT4xMzwvY29kZT4iLCAiS2jDtG5nIGluIHJhIGfDrCJdLCAiY29ycmVjdEluZGV4IjogMSwgImV4cGxhaW4iOiAiVuG7m2kgPGNvZGU+YSA9IDQsIGIgPSA5PC9jb2RlPiwgxJFp4buBdSBraeG7h24gPGNvZGU+YSAmZ3Q7IGI8L2NvZGU+ICg8Y29kZT40ICZndDsgOTwvY29kZT4pIGzDoCA8Y29kZT5GYWxzZTwvY29kZT4gbsOqbiBjaMawxqFuZyB0csOsbmggdGjhu7FjIGhp4buHbiBuaMOhbmggPGNvZGU+ZWxzZTwvY29kZT4sIGluIHJhIDxjb2RlPmIgLSBhID0gOSAtIDQgPSA1PC9jb2RlPi4ifSwgeyJpZCI6IDE3LCAiYmFkZ2UiOiAiVGjhu7FjIGjDoG5oIDEgLSBUci4xMDMiLCAidGV4dCI6ICLEkOG7gyBraeG7g20gdHJhIG3hu5l0IHPhu5EgdOG7sSBuaGnDqm4gPGNvZGU+bjwvY29kZT4gbMOgIHPhu5EgY2jhurVuIGhheSBz4buRIGzhursgdHJvbmcgUHl0aG9uLCB0YSBkw7luZyDEkWnhu4F1IGtp4buHbiBraeG7g20gdHJhIG7DoG8g4bufIGTDsm5nIGzhu4duaCA8Y29kZT5pZjwvY29kZT4/IiwgIm9wdGlvbnMiOiBbIjxjb2RlPmlmIG4gLy8gMiA9PSAwOjwvY29kZT4iLCAiPGNvZGU+aWYgbiAlIDIgPT0gMDo8L2NvZGU+IiwgIjxjb2RlPmlmIG4gLyAyID09IDA6PC9jb2RlPiIsICI8Y29kZT5pZiBuICUgMiA9IDA6PC9jb2RlPiJdLCAiY29ycmVjdEluZGV4IjogMSwgImV4cGxhaW4iOiAiU+G7kSBjaOG6tW4gbMOgIHPhu5EgY2hpYSBo4bq/dCBjaG8gMiAoc+G7kSBkxrAgY+G7p2EgcGjDqXAgY2hpYSBjaG8gMiBi4bqxbmcgMCksIGTDuW5nIHBow6lwIHRvw6FuIGzhuqV5IGTGsCA8Y29kZT4lPC9jb2RlPiB2w6Agc28gc8OhbmggYuG6sW5nIDxjb2RlPj09PC9jb2RlPjogPGNvZGU+biAlIDIgPT0gMDwvY29kZT4uIn0sIHsiaWQiOiAxOCwgImJhZGdlIjogIkPDonUgaOG7j2kgLSBTR0sgVHIuMTAzIiwgInRleHQiOiAiQ2hvIMSRb+G6oW4gY2jGsMahbmcgdHLDrG5oOjxicj48Y29kZT5rID0gaW50KGlucHV0KFwiTmjhuq1wIG3hu5l0IHPhu5Egbmd1ecOqbiBkxrDGoW5nOiBcIikpPC9jb2RlPjxicj48Y29kZT5pZiBrICZsdDs9IDA6PC9jb2RlPjxicj48Y29kZT4mbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDtwcmludChcIkLhuqFuIG5o4bqtcCBzYWkgcuG7k2khXCIpPC9jb2RlPjxicj5O4bq/dSBuZ8aw4budaSBkw7luZyBuaOG6rXAgPGNvZGU+ayA9IDA8L2NvZGU+IHRow6wgY2jGsMahbmcgdHLDrG5oIGzDoG0gZ8OsPyIsICJvcHRpb25zIjogWyJLaMO0bmcgdGjDtG5nIGLDoW8gZ8OsIHbDoCBr4bq/dCB0aMO6YyIsICJJbiByYSBtw6BuIGjDrG5oIGTDsm5nIGNo4buvIDxjb2RlPkLhuqFuIG5o4bqtcCBzYWkgcuG7k2khPC9jb2RlPiIsICJCw6FvIGzhu5dpIDxjb2RlPlZhbHVlRXJyb3I8L2NvZGU+IiwgIlnDqnUgY+G6p3UgdOG7sSDEkeG7mW5nIG5o4bqtcCBs4bqhaSBz4buRIG3hu5tpIl0sICJjb3JyZWN0SW5kZXgiOiAxLCAiZXhwbGFpbiI6ICJWw6wgPGNvZGU+MCAmbHQ7PSAwPC9jb2RlPiBjaG8gZ2nDoSB0cuG7iyA8Y29kZT5UcnVlPC9jb2RlPiBuw6puIGto4buRaSBs4buHbmggYsOqbiB0cm9uZyA8Y29kZT5pZjwvY29kZT4gxJHGsOG7o2MgdGjhu7FjIHRoaSwgaW4gcmEgdGjDtG5nIGLDoW8gPGNvZGU+QuG6oW4gbmjhuq1wIHNhaSBy4buTaSE8L2NvZGU+LiJ9LCB7ImlkIjogMTksICJiYWRnZSI6ICJW4bqtbiBk4bulbmcgMSAtIFRyLjEwNCIsICJ0ZXh0IjogIkdpw6EgY2FtIHThuqFpIHNpw6p1IHRo4buLOiBkxrDhu5tpIDUga2cgdGjDrCBnacOhIDEyIDAwMCDEkeG7k25nL2tnOyB04burIDUga2cgdHLhu58gbMOqbiB0aMOsIGdpw6EgMTAgMDAwIMSR4buTbmcva2cuIE7hur91IGtow6FjaCBow6BuZyBtdWEgxJHDum5nIDxjb2RlPjUga2c8L2NvZGU+IGNhbSB0aMOsIHBo4bqjaSB0cuG6oyBiYW8gbmhpw6p1IHRp4buBbj8iLCAib3B0aW9ucyI6IFsiPGNvZGU+NjAgMDAwIMSR4buTbmc8L2NvZGU+IiwgIjxjb2RlPjUwIDAwMCDEkeG7k25nPC9jb2RlPiIsICI8Y29kZT41MiAwMDAgxJHhu5NuZzwvY29kZT4iLCAiPGNvZGU+MTAgMDAwIMSR4buTbmc8L2NvZGU+Il0sICJjb3JyZWN0SW5kZXgiOiAxLCAiZXhwbGFpbiI6ICJW4bubaSBraOG7kWkgbMaw4bujbmcgbXVhIGzDoCA1IGtnICh0aHXhu5ljIHRyxrDhu51uZyBo4bujcCB04burIDUga2cgdHLhu58gbMOqbiksIMSRxqFuIGdpw6EgbMOgIDEwIDAwMCDEkeG7k25nL2tnIG7Dqm4gc+G7kSB0aeG7gW4gcGjhuqNpIHRy4bqjIGzDoCA8Y29kZT41ICogMTAgMDAwID0gNTAgMDAwIMSR4buTbmc8L2NvZGU+LiJ9LCB7ImlkIjogMjAsICJiYWRnZSI6ICJW4bqtbiBk4bulbmcgMiAtIFRyLjEwNCIsICJ0ZXh0IjogIk7Eg20gPGNvZGU+bjwvY29kZT4gbMOgIG7Eg20gbmh14bqtbiBu4bq/dSA8Y29kZT5uPC9jb2RlPiBjaGlhIGjhur90IGNobyA0MDAgaG/hurdjIDxjb2RlPm48L2NvZGU+IGNoaWEgaOG6v3QgY2hvIDQgxJHhu5NuZyB0aOG7nWkga2jDtG5nIGNoaWEgaOG6v3QgY2hvIDEwMC4gQmnhu4N1IHRo4bupYyDEkWnhu4F1IGtp4buHbiBuw6BvIHZp4bq/dCDEkcO6bmcgdHJvbmcgUHl0aG9uPyIsICJvcHRpb25zIjogWyI8Y29kZT5uICUgNDAwID09IDAgYW5kIG4gJSA0ID09IDAgb3IgbiAlIDEwMCAhPSAwPC9jb2RlPiIsICI8Y29kZT5uICUgNDAwID09IDAgb3IgKG4gJSA0ID09IDAgYW5kIG4gJSAxMDAgIT0gMCk8L2NvZGU+IiwgIjxjb2RlPm4gJSA0MDAgIT0gMCBvciAobiAlIDQgPT0gMCBhbmQgbiAlIDEwMCA9PSAwKTwvY29kZT4iLCAiPGNvZGU+biAvLyA0MDAgPT0gMCBvciAobiAvLyA0ID09IDAgYW5kIG4gLy8gMTAwICE9IDApPC9jb2RlPiJdLCAiY29ycmVjdEluZGV4IjogMSwgImV4cGxhaW4iOiAiQ2hpYSBo4bq/dCBkw7luZyA8Y29kZT4lIC4uLiA9PSAwPC9jb2RlPiwga2jDtG5nIGNoaWEgaOG6v3QgZMO5bmcgPGNvZGU+JSAuLi4gIT0gMDwvY29kZT47IGdow6lwIFwiaG/hurdjXCIgYuG6sW5nIDxjb2RlPm9yPC9jb2RlPiB2w6AgXCLEkeG7k25nIHRo4budaVwiIGLhurFuZyA8Y29kZT5hbmQ8L2NvZGU+OiA8Y29kZT5uICUgNDAwID09IDAgb3IgKG4gJSA0ID09IDAgYW5kIG4gJSAxMDAgIT0gMCk8L2NvZGU+LiJ9XQ==";
+  const STORAGE_KEY = "ahs_tin10_bai19_proctor_v1";
+  const REQUIRED_PASSES = 3;
+  const PASS_SCORE_THRESHOLD = 9.0;
+  const MAX_VIOLATIONS_PER_ATTEMPT = 3;
+  const LETTERS = ["A", "B", "C", "D"];
+
+  function decodeBank() {
+    const bin = atob(BANK_B64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    const jsonStr = new TextDecoder("utf-8").decode(bytes);
+    return JSON.parse(jsonStr);
+  }
+
+  const QUESTION_BANK = decodeBank();
+
+  // Trạng thái phiên hiện tại
+  let activeTab = "quiz";
+  let isAttemptActive = false;
+  let isGraded = false;
+  let isPrinting = false;
+  let isViolationModalOpen = false;
+  let isDevToolsLocked = false;
+  let currentAttemptNumber = 1;
+  let currentViolations = 0;
+  let currentViolationLogs = [];
+  let lastViolationTime = 0;
+  let attemptStartTs = 0;
+  let timerInterval = null;
+  let currentQuestions = []; // 20 câu đã trộn cho lượt hiện tại
+  let studentAnswers = {};   // { 1: "A", ... } theo thứ tự hiển thị 1..20
+
+  // Dữ liệu bền vững từ localStorage
+  let persistedData = loadStorage();
+
+  function getDefaultData() {
+    return {
+      studentName: "",
+      studentClass: "",
+      passCount: 0,
+      totalViolations: 0,
+      sessions: [],
+      lastPassedSnapshot: null
+    };
+  }
+
+  function loadStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return getDefaultData();
+      const parsed = JSON.parse(raw);
+      return Object.assign(getDefaultData(), parsed);
+    } catch (e) {
+      return getDefaultData();
+    }
+  }
+
+  function saveStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedData));
+    } catch (e) {
+      // Bỏ qua nếu trình duyệt chặn storage
+    }
+  }
+
+  // =========================================================================
+  // 2. TIỆN ÍCH GIAO DIỆN & TOAST
+  // =========================================================================
+  function showToast(message) {
+    let toast = document.getElementById("toast-notification");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "toast-notification";
+      toast.style.cssText = "position: fixed; bottom: 24px; right: 24px; background: #1e293b; color: #fff; padding: 12px 20px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); font-family: inherit; font-size: 13.5px; font-weight: 600; z-index: 99999; max-width: 420px; transition: opacity 0.3s ease, transform 0.3s ease; opacity: 0; transform: translateY(20px); pointer-events: none; border-left: 4px solid #0267B1;";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.style.opacity = "1";
+    toast.style.transform = "translateY(0)";
+    if (window._toastTimeout) clearTimeout(window._toastTimeout);
+    window._toastTimeout = setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(20px)";
+    }, 3600);
+  }
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function formatDuration(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = String(Math.floor(s / 60)).padStart(2, "0");
+    const r = String(s % 60).padStart(2, "0");
+    return `${m}:${r}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // =========================================================================
+  // 3. CẬP NHẬT GIAO DIỆN MỤC TIÊU, LỊCH SỬ & TRẠNG THÁI PDF
+  // =========================================================================
+  function renderPersistedUI() {
+    const nameEl = document.getElementById("student-name");
+    const classEl = document.getElementById("student-class");
+    if (nameEl && !isAttemptActive) nameEl.value = persistedData.studentName || "";
+    if (classEl && !isAttemptActive) classEl.value = persistedData.studentClass || "";
+
+    const passedSessions = persistedData.sessions.filter(s => s.status === "PASSED");
+    persistedData.passCount = passedSessions.length;
+
+    // 3 huy hiệu mục tiêu
+    for (let i = 1; i <= REQUIRED_PASSES; i++) {
+      const card = document.getElementById(`milestone-${i}`);
+      const desc = document.getElementById(`milestone-${i}-desc`);
+      const s = passedSessions[i - 1];
+      if (s) {
+        if (card) card.classList.add("achieved");
+        if (desc) desc.textContent = `Đạt ${s.score.toFixed(1)}/10 • Lượt #${s.attemptNumber} (${s.submittedAt})`;
+      } else {
+        if (card) card.classList.remove("achieved");
+        if (desc) desc.textContent = "Chưa hoàn thành";
+      }
+    }
+
+    const cappedPass = Math.min(persistedData.passCount, REQUIRED_PASSES);
+    const summaryText = document.getElementById("milestone-summary-text");
+    if (summaryText) summaryText.textContent = `Đã đạt: ${cappedPass} / ${REQUIRED_PASSES} lượt`;
+
+    const tabBadge = document.getElementById("tab-badge-progress");
+    if (tabBadge) {
+      tabBadge.textContent = cappedPass >= REQUIRED_PASSES ? "3/3 Đạt chuẩn ✔" : `${cappedPass}/3 lượt đạt`;
+      tabBadge.classList.toggle("completed", cappedPass >= REQUIRED_PASSES);
+    }
+
+    // Banner chúc mừng & mở khóa PDF
+    const canExport = persistedData.passCount >= REQUIRED_PASSES && !isAttemptActive;
+    const compBanner = document.getElementById("completion-banner");
+    if (compBanner) compBanner.classList.toggle("visible", persistedData.passCount >= REQUIRED_PASSES);
+
+    const pdfBtns = [
+      document.getElementById("btn-export-pdf"),
+      document.getElementById("btn-export-pdf-bottom"),
+      document.getElementById("sticky-btn-pdf")
+    ];
+    pdfBtns.forEach((btn, idx) => {
+      if (!btn) return;
+      if (canExport) {
+        btn.classList.remove("btn-locked");
+        if (idx === 2) {
+          btn.innerHTML = "<span>📄</span> Xuất PDF";
+        } else {
+          btn.innerHTML = "<span>📄</span> XUẤT FILE PDF HOÀN THÀNH";
+        }
+      } else {
+        btn.classList.add("btn-locked");
+        if (isAttemptActive) {
+          btn.innerHTML = idx === 2 ? "<span>🔒</span> Đang thi" : "<span>🔒</span> Đang làm bài (Nộp bài trước)";
+        } else {
+          btn.innerHTML = idx === 2
+            ? `<span>🔒</span> PDF (${cappedPass}/3)`
+            : `<span>🔒</span> Khóa PDF (Cần 3/3 lượt ≥ 9.0 — Hiện ${cappedPass}/3)`;
+        }
+      }
+    });
+
+    // Nút bắt đầu lượt tiếp theo
+    const nextNum = persistedData.sessions.length + 1;
+    const startBtn = document.getElementById("btn-start-attempt");
+    if (startBtn) {
+      if (isAttemptActive) {
+        startBtn.disabled = true;
+        startBtn.classList.add("btn-locked");
+        startBtn.innerHTML = `<span>⏳</span> Đang làm Lượt #${currentAttemptNumber}...`;
+      } else {
+        startBtn.disabled = false;
+        startBtn.classList.remove("btn-locked");
+        startBtn.innerHTML = `<span>🚀</span> Bắt đầu Lượt làm bài #${nextNum} (Toàn màn hình)`;
+      }
+    }
+
+    // Thống kê và bảng lịch sử phiên
+    const statsBadge = document.getElementById("history-stats-badge");
+    if (statsBadge) {
+      statsBadge.textContent = `${persistedData.sessions.length} lượt đã thực hiện • ${persistedData.totalViolations} vi phạm`;
+    }
+
+    const tbody = document.getElementById("session-history-body");
+    if (tbody) {
+      if (persistedData.sessions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #64748b; padding: 14px;">Chưa có phiên làm bài nào được ghi nhận. Hãy nhập Họ tên, Lớp và bấm "Bắt đầu Lượt làm bài".</td></tr>';
+      } else {
+        tbody.innerHTML = persistedData.sessions.slice().reverse().map(s => {
+          let statusHtml = "";
+          if (s.status === "PASSED") {
+            statusHtml = '<span class="status-pill status-pass">✅ Đạt ≥ 9.0</span>';
+          } else if (s.status === "CANCELLED_CHEAT") {
+            statusHtml = '<span class="status-pill status-cheat">🚫 Hủy do vi phạm</span>';
+          } else {
+            statusHtml = '<span class="status-pill status-fail">⚠️ Chưa đạt (&lt; 9.0)</span>';
+          }
+          return `
+            <tr>
+              <td><strong>#${s.attemptNumber}</strong></td>
+              <td>${escapeHtml(s.submittedAt)}</td>
+              <td>${formatDuration(s.durationSec)}</td>
+              <td><strong>${s.score.toFixed(1)} / 10</strong> (${s.correctCount}/20)</td>
+              <td>${s.violations}</td>
+              <td>${statusHtml}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+  }
+
+  // =========================================================================
+  // 4. TRỘN CÂU HỎI (FISHER-YATES) & RENDER ĐỀ THI ĐỘNG
+  // =========================================================================
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildShuffledQuestions() {
+    const shuffledQs = shuffleArray(QUESTION_BANK);
+    return shuffledQs.map((q, idx) => {
+      const indexedOpts = q.options.map((text, optIdx) => ({
+        text,
+        isCorrect: optIdx === q.correctIndex
+      }));
+      const shuffledOpts = shuffleArray(indexedOpts);
+      const newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+      return {
+        displayNum: idx + 1,
+        origId: q.id,
+        badge: q.badge,
+        text: q.text,
+        options: shuffledOpts.map(o => o.text),
+        correctLetter: LETTERS[newCorrectIdx],
+        explain: q.explain
+      };
+    });
+  }
+
+  function renderQuizCards(questionsList, readOnlySnapshot) {
+    const container = document.getElementById("quiz-list");
+    if (!container) return;
+
+    container.innerHTML = questionsList.map(q => {
+      const qNum = q.displayNum;
+      const chosen = readOnlySnapshot ? q.chosenLetter : studentAnswers[qNum];
+      const optionsHtml = q.options.map((optText, idx) => {
+        const letter = LETTERS[idx];
+        let extraClass = "";
+        let iconText = "";
+        if (readOnlySnapshot) {
+          if (letter === q.correctLetter) {
+            extraClass = "correct-answer";
+            iconText = " ✔";
+          } else if (letter === chosen && chosen !== q.correctLetter) {
+            extraClass = "wrong-answer";
+            iconText = " ✖";
+          }
+          if (letter === chosen) extraClass += " selected";
+        }
+        const inputHandler = readOnlySnapshot ? "disabled" : `onchange="selectOption(${qNum}, '${letter}')"`;
+        const checkedAttr = chosen === letter ? "checked" : "";
+        return `
+          <label class="quiz-option ${extraClass}" id="label-q${qNum}-${letter}">
+            <input type="radio" name="q${qNum}" value="${letter}" ${checkedAttr} ${inputHandler}>
+            <span class="opt-letter">${letter}</span>
+            <span class="opt-text">${optText}</span>
+            <span class="opt-status-icon">${iconText}</span>
+          </label>
+        `;
+      }).join("");
+
+      const feedbackDisplay = readOnlySnapshot ? "block" : "none";
+      const feedbackInner = readOnlySnapshot
+        ? `<div class="feedback-inner"><div class="feedback-answer"><b>Đáp án đúng: ${q.correctLetter}</b></div><div class="feedback-explain">${q.explain}</div></div>`
+        : "";
+      return `
+        <div class="quiz-card" id="q-card-${qNum}">
+          <div class="quiz-question-header">
+            <span class="q-badge">Câu ${qNum} (${q.badge})</span>
+            <div class="q-text">${q.text}</div>
+          </div>
+          <div class="quiz-options">${optionsHtml}</div>
+          <div class="quiz-feedback" id="feedback-${qNum}" style="display: ${feedbackDisplay};">${feedbackInner}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // =========================================================================
+  // 5. KHỞI TẠO LƯỢT THI & GIÁM SÁT CHỐNG GIAN LẬN
+  // =========================================================================
+  function requestSafeFullscreen() {
+    const el = document.documentElement;
+    try {
+      if (el.requestFullscreen) {
+        const p = el.requestFullscreen();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } catch (e) {}
+  }
+
+  function startNewAttempt() {
+    if (isAttemptActive) {
+      showToast("⚠️ Bạn đang ở trong một lượt làm bài. Vui lòng hoàn thành và nộp bài trước!");
+      return;
+    }
+
+    const nameInput = document.getElementById("student-name");
+    const classInput = document.getElementById("student-class");
+    const nameVal = nameInput ? nameInput.value.trim() : "";
+    const classVal = classInput ? classInput.value.trim() : "";
+
+    if (!nameVal) {
+      if (nameInput) {
+        nameInput.classList.add("input-error");
+        nameInput.focus();
+        nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      showToast("⚠️ BẮT BUỘC: Vui lòng nhập Họ và tên học sinh trước khi bắt đầu!");
+      return;
+    }
+    if (!classVal) {
+      if (classInput) {
+        classInput.classList.add("input-error");
+        classInput.focus();
+        classInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      showToast("⚠️ BẮT BUỘC: Vui lòng nhập Lớp (ví dụ: 10A1) trước khi bắt đầu!");
+      return;
+    }
+
+    // Lưu tên & lớp và khóa sửa trong lúc thi
+    if (nameInput) nameInput.classList.remove("input-error");
+    if (classInput) classInput.classList.remove("input-error");
+    persistedData.studentName = nameVal;
+    persistedData.studentClass = classVal;
+    saveStorage();
+    if (nameInput) nameInput.readOnly = true;
+    if (classInput) classInput.readOnly = true;
+
+    // Khởi tạo lượt mới
+    isAttemptActive = true;
+    isGraded = false;
+    isViolationModalOpen = false;
+    currentAttemptNumber = persistedData.sessions.length + 1;
+    currentViolations = 0;
+    currentViolationLogs = [];
+    studentAnswers = {};
+    attemptStartTs = Date.now();
+    currentQuestions = buildShuffledQuestions();
+
+    // Hiển thị không gian làm bài & thanh giám sát
+    document.getElementById("quiz-start-gate").style.display = "none";
+    document.getElementById("quiz-active-workspace").style.display = "block";
+    document.getElementById("quiz-result-box").style.display = "none";
+    document.getElementById("quiz-result-box-bottom").style.display = "none";
+    document.getElementById("btn-submit-bottom").style.display = "inline-flex";
+    document.getElementById("btn-next-attempt-bottom").style.display = "none";
+
+    renderQuizCards(currentQuestions, false);
+
+    // Khóa Tab Thực hành trong lúc thi
+    const btnPractice = document.getElementById("tab-btn-practice");
+    if (btnPractice) btnPractice.classList.add("locked-during-exam");
+
+    const liveBar = document.getElementById("proctor-live-bar");
+    if (liveBar) liveBar.classList.add("active");
+    document.getElementById("live-attempt-num").textContent = String(currentAttemptNumber);
+    updateLiveViolationPill();
+
+    const stickyBar = document.getElementById("sticky-quiz-bar");
+    if (stickyBar) stickyBar.classList.remove("hidden");
+
+    // Bắt đầu đồng hồ
+    if (timerInterval) clearInterval(timerInterval);
+    document.getElementById("live-timer").textContent = "⏱ 00:00";
+    timerInterval = setInterval(() => {
+      if (!isAttemptActive) return;
+      const elapsed = (Date.now() - attemptStartTs) / 1000;
+      document.getElementById("live-timer").textContent = `⏱ ${formatDuration(elapsed)}`;
+    }, 1000);
+
+    updateProgress();
+    renderPersistedUI();
+    requestSafeFullscreen();
+    showToast(`🛡️ Bắt đầu Lượt #${currentAttemptNumber}! Chế độ chống gian lận đã kích hoạt.`);
+  }
+
+  function updateLiveViolationPill() {
+    const pill = document.getElementById("live-violations");
+    if (!pill) return;
+    pill.textContent = `Vi phạm: ${currentViolations}/${MAX_VIOLATIONS_PER_ATTEMPT}`;
+    pill.classList.toggle("danger", currentViolations > 0);
+  }
+
+  function recordViolation(reason) {
+    if (!isAttemptActive || isPrinting || isViolationModalOpen || isDevToolsLocked) return;
+    const now = Date.now();
+    if (now - lastViolationTime < 1500) return; // chống đếm trùng blur + visibilitychange cùng lúc
+    lastViolationTime = now;
+
+    currentViolations += 1;
+    persistedData.totalViolations += 1;
+    currentViolationLogs.push({
+      time: new Date().toLocaleTimeString("vi-VN"),
+      reason
+    });
+    saveStorage();
+    updateLiveViolationPill();
+
+    const overlay = document.getElementById("violation-overlay");
+    const titleEl = document.getElementById("violation-modal-title");
+    const countEl = document.getElementById("violation-modal-count");
+    const descEl = document.getElementById("violation-modal-desc");
+    const actionBtn = document.getElementById("violation-action-btn");
+
+    if (currentViolations >= MAX_VIOLATIONS_PER_ATTEMPT) {
+      // HỦY LƯỢT LÀM BÀI DO VI PHẠM LẦN 3
+      cancelAttemptDueToCheating(reason);
+      if (titleEl) titleEl.textContent = "🚫 LƯỢT LÀM BÀI ĐÃ BỊ HỦY DO GIAN LẬN!";
+      if (countEl) countEl.textContent = `Vi phạm lần ${currentViolations} / ${MAX_VIOLATIONS_PER_ATTEMPT} — HỦY LƯỢT`;
+      if (descEl) {
+        descEl.innerHTML = `Lý do cuối: <strong>${escapeHtml(reason)}</strong>.<br>Lượt làm bài #${currentAttemptNumber} đã bị hủy (0.0 điểm) và ghi vào nhật ký giám sát. Em phải làm lại từ đầu.`;
+      }
+      if (actionBtn) {
+        actionBtn.innerHTML = "<span>🔄</span> Đóng thông báo &amp; Quay lại màn hình chính";
+        actionBtn.onclick = closeViolationModalAfterCancel;
+      }
+      isViolationModalOpen = true;
+      if (overlay) overlay.classList.add("visible");
+      return;
+    }
+
+    // CẢNH BÁO LẦN 1 HOẶC LẦN 2
+    if (titleEl) titleEl.textContent = "🚨 CẢNH BÁO VI PHẠM QUY CHẾ PHÒNG THI!";
+    if (countEl) countEl.textContent = `Vi phạm lần ${currentViolations} / ${MAX_VIOLATIONS_PER_ATTEMPT}`;
+    if (descEl) {
+      descEl.innerHTML = `Hệ thống phát hiện hành vi: <strong>${escapeHtml(reason)}</strong>.<br>Lưu ý: Nếu đạt <strong>3 lần vi phạm</strong>, lượt làm bài hiện tại sẽ tự động bị hủy!`;
+    }
+    if (actionBtn) {
+      actionBtn.innerHTML = "<span>🔒</span> Quay lại Toàn màn hình &amp; Tiếp tục làm bài";
+      actionBtn.onclick = resumeFullscreen;
+    }
+    isViolationModalOpen = true;
+    if (overlay) overlay.classList.add("visible");
+  }
+
+  function resumeFullscreen() {
+    isViolationModalOpen = false;
+    const overlay = document.getElementById("violation-overlay");
+    if (overlay) overlay.classList.remove("visible");
+    lastViolationTime = Date.now(); // tránh blur ngay khi click đóng modal
+    requestSafeFullscreen();
+  }
+
+  function closeViolationModalAfterCancel() {
+    isViolationModalOpen = false;
+    const overlay = document.getElementById("violation-overlay");
+    if (overlay) overlay.classList.remove("visible");
+    scrollToTop();
+  }
+
+  function finishAttemptLifecycle() {
+    isAttemptActive = false;
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    const nameInput = document.getElementById("student-name");
+    const classInput = document.getElementById("student-class");
+    if (nameInput) nameInput.readOnly = false;
+    if (classInput) classInput.readOnly = false;
+
+    const btnPractice = document.getElementById("tab-btn-practice");
+    if (btnPractice) btnPractice.classList.remove("locked-during-exam");
+
+    const liveBar = document.getElementById("proctor-live-bar");
+    if (liveBar) liveBar.classList.remove("active");
+  }
+
+  function cancelAttemptDueToCheating(lastReason) {
+    const durationSec = Math.round((Date.now() - attemptStartTs) / 1000);
+    const sessionRecord = {
+      attemptNumber: currentAttemptNumber,
+      startedAt: new Date(attemptStartTs).toLocaleTimeString("vi-VN"),
+      submittedAt: new Date().toLocaleString("vi-VN"),
+      durationSec,
+      score: 0.0,
+      correctCount: 0,
+      totalQuestions: 20,
+      violations: currentViolations,
+      violationLogs: currentViolationLogs.slice(),
+      status: "CANCELLED_CHEAT"
+    };
+    persistedData.sessions.push(sessionRecord);
+    saveStorage();
+
+    finishAttemptLifecycle();
+    studentAnswers = {};
+    currentQuestions = [];
+
+    document.getElementById("quiz-active-workspace").style.display = "none";
+    document.getElementById("quiz-start-gate").style.display = "block";
+    const stickyBar = document.getElementById("sticky-quiz-bar");
+    if (stickyBar) stickyBar.classList.add("hidden");
+
+    renderPersistedUI();
+  }
+
+  // =========================================================================
+  // 6. LÀM BÀI, KIỂM TRA BỎ TRỐNG & CHẤM ĐIỂM
+  // =========================================================================
+  function updateProgress() {
+    const answeredCount = Object.keys(studentAnswers).length;
+    const total = 20;
+    const percent = Math.round((answeredCount / total) * 100);
+
+    const progressText = document.getElementById("progress-text");
+    if (progressText) progressText.textContent = `${answeredCount} / ${total} câu (${percent}%)`;
+
+    const progressBarFill = document.getElementById("progress-bar-fill");
+    if (progressBarFill) progressBarFill.style.width = `${percent}%`;
+
+    const stickyBadge = document.getElementById("sticky-progress-badge");
+    if (stickyBadge) stickyBadge.textContent = `${answeredCount}/${total}`;
+
+    const liveProgress = document.getElementById("live-progress");
+    if (liveProgress) liveProgress.textContent = `Đã chọn: ${answeredCount}/${total}`;
+  }
+
+  function selectOption(qNum, letter) {
+    if (!isAttemptActive || isGraded) return;
+    studentAnswers[qNum] = letter;
+
+    const card = document.getElementById(`q-card-${qNum}`);
+    if (card) card.classList.remove("unanswered-card");
+
+    LETTERS.forEach(opt => {
+      const label = document.getElementById(`label-q${qNum}-${opt}`);
+      if (label) label.classList.remove("selected");
+    });
+    const chosenLabel = document.getElementById(`label-q${qNum}-${letter}`);
+    if (chosenLabel) chosenLabel.classList.add("selected");
+
+    updateProgress();
+  }
+
+  function validateQuizCompletion() {
+    const nameInput = document.getElementById("student-name");
+    const classInput = document.getElementById("student-class");
+    if (!nameInput || !nameInput.value.trim()) {
+      if (nameInput) {
+        nameInput.classList.add("input-error");
+        nameInput.focus();
+      }
+      showToast("⚠️ BẮT BUỘC: Vui lòng nhập Họ và tên học sinh!");
+      return false;
+    }
+    if (!classInput || !classInput.value.trim()) {
+      if (classInput) {
+        classInput.classList.add("input-error");
+        classInput.focus();
+      }
+      showToast("⚠️ BẮT BUỘC: Vui lòng nhập Lớp!");
+      return false;
+    }
+
+    const missing = [];
+    for (let i = 1; i <= 20; i++) {
+      const card = document.getElementById(`q-card-${i}`);
+      if (!studentAnswers[i]) {
+        missing.push(i);
+        if (card) card.classList.add("unanswered-card");
+      } else {
+        if (card) card.classList.remove("unanswered-card");
+      }
+    }
+
+    if (missing.length > 0) {
+      const target = document.getElementById(`q-card-${missing[0]}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      const listStr = missing.length <= 6
+        ? `Câu ${missing.join(", ")}`
+        : `Câu ${missing.slice(0, 5).join(", ")}... (còn ${missing.length} câu)`;
+      showToast(`⚠️ CHƯA HOÀN THÀNH: Em còn ${missing.length} câu chưa chọn (${listStr})!`);
+      return false;
+    }
+    return true;
+  }
+
+  function gradeQuiz(showToastMsg) {
+    if (!isAttemptActive) {
+      if (isGraded) {
+        showToast("ℹ️ Lượt này đã được chấm điểm. Hãy bấm 'Làm lượt tiếp theo' để thi tiếp!");
+      } else {
+        showToast("⚠️ Vui lòng bấm 'Bắt đầu Lượt làm bài' trước khi nộp!");
+      }
+      return null;
+    }
+
+    if (!validateQuizCompletion()) return null;
+
+    let correctCount = 0;
+    const snapshotQuestions = [];
+
+    currentQuestions.forEach(q => {
+      const qNum = q.displayNum;
+      const userAns = studentAnswers[qNum];
+      const correctAns = q.correctLetter;
+
+      LETTERS.forEach(opt => {
+        const label = document.getElementById(`label-q${qNum}-${opt}`);
+        if (label) {
+          label.classList.remove("correct-answer", "wrong-answer");
+          const icon = label.querySelector(".opt-status-icon");
+          if (icon) icon.textContent = "";
+        }
+      });
+
+      const feedbackEl = document.getElementById(`feedback-${qNum}`);
+      if (feedbackEl) {
+        feedbackEl.innerHTML = `<div class="feedback-inner"><div class="feedback-answer"><b>Đáp án đúng: ${correctAns}</b></div><div class="feedback-explain">${q.explain}</div></div>`;
+        feedbackEl.style.display = "block";
+      }
+
+      const correctLabel = document.getElementById(`label-q${qNum}-${correctAns}`);
+      if (correctLabel) {
+        correctLabel.classList.add("correct-answer");
+        const icon = correctLabel.querySelector(".opt-status-icon");
+        if (icon) icon.textContent = " ✔";
+      }
+
+      if (userAns === correctAns) {
+        correctCount += 1;
+      } else if (userAns) {
+        const wrongLabel = document.getElementById(`label-q${qNum}-${userAns}`);
+        if (wrongLabel) {
+          wrongLabel.classList.add("wrong-answer");
+          const icon = wrongLabel.querySelector(".opt-status-icon");
+          if (icon) icon.textContent = " ✖";
+        }
+      }
+
+      // Khóa radio không sửa sau khi nộp
+      LETTERS.forEach(opt => {
+        const r = document.querySelector(`input[name="q${qNum}"][value="${opt}"]`);
+        if (r) r.disabled = true;
+      });
+
+      snapshotQuestions.push(Object.assign({}, q, { chosenLetter: userAns }));
+    });
+
+    const scoreNum = Number((correctCount * 0.5).toFixed(1));
+    const passed = scoreNum >= PASS_SCORE_THRESHOLD;
+    const durationSec = Math.round((Date.now() - attemptStartTs) / 1000);
+    const submittedAt = new Date().toLocaleString("vi-VN");
+
+    const sessionRecord = {
+      attemptNumber: currentAttemptNumber,
+      startedAt: new Date(attemptStartTs).toLocaleTimeString("vi-VN"),
+      submittedAt,
+      durationSec,
+      score: scoreNum,
+      correctCount,
+      totalQuestions: 20,
+      violations: currentViolations,
+      violationLogs: currentViolationLogs.slice(),
+      status: passed ? "PASSED" : "FAILED"
+    };
+
+    persistedData.sessions.push(sessionRecord);
+    if (passed) {
+      persistedData.lastPassedSnapshot = {
+        attemptNumber: currentAttemptNumber,
+        score: scoreNum,
+        correctCount,
+        submittedAt,
+        questions: snapshotQuestions
+      };
+    }
+    saveStorage();
+
+    isGraded = true;
+    finishAttemptLifecycle();
+    renderPersistedUI();
+
+    // Cập nhật hộp kết quả trên & dưới
+    ["", "-bottom"].forEach(suffix => {
+      const resultBox = document.getElementById(`quiz-result-box${suffix}`);
+      const scoreBadge = document.getElementById(`score-badge${suffix}`);
+      const scoreTitle = document.getElementById(`score-title${suffix}`);
+      const scoreDesc = document.getElementById(`score-desc${suffix}`);
+      if (resultBox && scoreBadge && scoreTitle && scoreDesc) {
+        resultBox.style.display = "flex";
+        scoreBadge.textContent = `${scoreNum.toFixed(1)} / 10`;
+        if (passed) {
+          scoreTitle.textContent = `🎉 ĐẠT CHUẨN LƯỢT #${currentAttemptNumber} (≥ 9.0 điểm)! Tiến độ: ${Math.min(persistedData.passCount, 3)}/3 lượt`;
+          scoreTitle.style.color = "#15803d";
+        } else {
+          scoreTitle.textContent = `⚠️ CHƯA ĐẠT MỤC TIÊU (Cần ≥ 9.0 điểm — Lượt này đạt ${scoreNum.toFixed(1)}đ)`;
+          scoreTitle.style.color = "#b45309";
+        }
+        scoreDesc.textContent = `Đúng ${correctCount}/20 câu • Thời gian: ${formatDuration(durationSec)} • Vi phạm trong lượt: ${currentViolations}.`;
+      }
+    });
+
+    document.getElementById("btn-submit-bottom").style.display = "none";
+    document.getElementById("btn-next-attempt-bottom").style.display = "inline-flex";
+
+    if (showToastMsg) {
+      if (persistedData.passCount >= REQUIRED_PASSES) {
+        showToast(`🏆 XUẤT SẮC! Đã hoàn thành 3/3 lượt ≥ 9.0 điểm! Nút Xuất PDF đã mở khóa.`);
+      } else if (passed) {
+        showToast(`✅ Đạt ${scoreNum.toFixed(1)}/10 điểm! Còn ${REQUIRED_PASSES - persistedData.passCount} lượt ≥ 9.0 nữa để mở khóa PDF.`);
+      } else {
+        showToast(`⚠️ Điểm lượt #${currentAttemptNumber}: ${scoreNum.toFixed(1)}/10 (Chưa đạt 9.0). Xem giải thích và thử lượt mới!`);
+      }
+    }
+
+    return { score: scoreNum, correctCount, passed };
+  }
+
+  // =========================================================================
+  // 7. XUẤT FILE PDF CHỨNG NHẬN HOÀN THÀNH (CHỈ MỞ KHI >= 3 LƯỢT >= 9.0 ĐIỂM)
+  // =========================================================================
+  function exportPDF() {
+    if (isAttemptActive) {
+      showToast("⚠️ Vui lòng nộp bài lượt hiện tại trước khi xuất PDF!");
+      return;
+    }
+
+    if (persistedData.passCount < REQUIRED_PASSES) {
+      const remain = REQUIRED_PASSES - persistedData.passCount;
+      showToast(`🔒 CHƯA MỞ KHÓA PDF: Em mới đạt ${persistedData.passCount}/3 lượt ≥ 9.0 điểm. Cần thêm ${remain} lượt đạt chuẩn nữa!`);
+      return;
+    }
+
+    const nameVal = (document.getElementById("student-name")?.value || persistedData.studentName || "").trim();
+    const classVal = (document.getElementById("student-class")?.value || persistedData.studentClass || "").trim();
+    if (!nameVal || !classVal) {
+      showToast("⚠️ Vui lòng đảm bảo Họ tên và Lớp không bị trống trước khi xuất PDF!");
+      return;
+    }
+
+    const passedList = persistedData.sessions.filter(s => s.status === "PASSED");
+    const bestScore = Math.max(...passedList.map(s => s.score));
+
+    document.getElementById("print-student-name").textContent = nameVal;
+    document.getElementById("print-student-class").textContent = classVal;
+    document.getElementById("print-student-date").textContent = new Date().toLocaleDateString("vi-VN");
+    document.getElementById("print-best-score").textContent = `${bestScore.toFixed(1)} / 10 Điểm`;
+    document.getElementById("print-total-stats").textContent = `${persistedData.sessions.length} lượt / ${persistedData.totalViolations} vi phạm`;
+
+    // Đổ bảng lịch sử vào khung in PDF
+    const printBody = document.getElementById("print-history-body");
+    if (printBody) {
+      printBody.innerHTML = persistedData.sessions.map(s => {
+        const stText = s.status === "PASSED"
+          ? "Đạt ≥ 9.0"
+          : (s.status === "CANCELLED_CHEAT" ? "Hủy do vi phạm" : "Chưa đạt");
+        return `
+          <tr>
+            <td>#${s.attemptNumber}</td>
+            <td>${escapeHtml(s.submittedAt)}</td>
+            <td>${formatDuration(s.durationSec)}</td>
+            <td><b>${s.score.toFixed(1)}/10</b></td>
+            <td>${s.correctCount}/20</td>
+            <td>${s.violations}</td>
+            <td>${stText}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Đảm bảo có bài chi tiết 20 câu của lượt đạt chuẩn gần nhất khi in (ngay cả sau F5)
+    if (persistedData.lastPassedSnapshot && persistedData.lastPassedSnapshot.questions) {
+      document.getElementById("quiz-active-workspace").style.display = "block";
+      renderQuizCards(persistedData.lastPassedSnapshot.questions, true);
+    }
+
+    switchMainTab("quiz");
+
+    isPrinting = true;
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => { isPrinting = false; }, 1500);
+    }, 200);
+  }
+
+  window.onafterprint = function () {
+    isPrinting = false;
+  };
+
+  function resetStudentStorage() {
+    if (isAttemptActive) {
+      showToast("⚠️ Không thể đổi học sinh khi đang trong lượt làm bài!");
+      return;
+    }
+    if (!confirm("Xác nhận xóa toàn bộ dữ liệu các lượt làm bài đã lưu trên trình duyệt này để học sinh mới làm lại từ đầu?")) {
+      return;
+    }
+    localStorage.removeItem(STORAGE_KEY);
+    persistedData = getDefaultData();
+    studentAnswers = {};
+    currentQuestions = [];
+    isGraded = false;
+    document.getElementById("quiz-active-workspace").style.display = "none";
+    document.getElementById("quiz-start-gate").style.display = "block";
+    document.getElementById("quiz-result-box").style.display = "none";
+    document.getElementById("quiz-result-box-bottom").style.display = "none";
+    document.getElementById("sticky-quiz-bar").classList.add("hidden");
+    renderPersistedUI();
+    showToast("🔄 Đã đặt lại dữ liệu cho học sinh mới!");
+  }
+
+  // =========================================================================
+  // 8. CHUYỂN TAB (KHÓA CHUYỂN TAB KHI ĐANG THI)
+  // =========================================================================
+  function switchMainTab(tab) {
+    if (isAttemptActive && tab !== "quiz") {
+      showToast("⚠️ CẢNH BÁO: Không được chuyển sang Tab Thực hành trong khi đang làm bài trắc nghiệm!");
+      return;
+    }
+
+    activeTab = tab;
+    const btnPractice = document.getElementById("tab-btn-practice");
+    const btnQuiz = document.getElementById("tab-btn-quiz");
+    const panePractice = document.getElementById("tab-content-practice");
+    const paneQuiz = document.getElementById("tab-content-quiz");
+    const stickyBar = document.getElementById("sticky-quiz-bar");
+
+    if (tab === "quiz") {
+      if (btnQuiz) btnQuiz.classList.add("active");
+      if (btnPractice) btnPractice.classList.remove("active");
+      if (paneQuiz) paneQuiz.classList.add("active");
+      if (panePractice) panePractice.classList.remove("active");
+      if (stickyBar && document.getElementById("quiz-active-workspace").style.display !== "none") {
+        stickyBar.classList.remove("hidden");
+      }
+    } else {
+      if (btnPractice) btnPractice.classList.add("active");
+      if (btnQuiz) btnQuiz.classList.remove("active");
+      if (panePractice) panePractice.classList.add("active");
+      if (paneQuiz) paneQuiz.classList.remove("active");
+      if (stickyBar) stickyBar.classList.add("hidden");
+    }
+  }
+
+  // =========================================================================
+  // 9. LẮNG NGHE SỰ KIỆN GIÁM SÁT VI PHẠM & KHỞI TẠO DOM
+  // =========================================================================
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && isAttemptActive) {
+      recordViolation("Chuyển sang tab khác hoặc ẩn trình duyệt");
+    }
+  });
+
+  window.addEventListener("blur", function () {
+    if (isAttemptActive && !isPrinting) {
+      recordViolation("Rời khỏi cửa sổ làm bài (Alt+Tab hoặc mở ứng dụng khác)");
+    }
+  });
+
+  function handleFullscreenExit() {
+    if (!isAttemptActive || isPrinting) return;
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (!fsEl) {
+      recordViolation("Thoát khỏi chế độ Toàn màn hình");
+    }
+  }
+  document.addEventListener("fullscreenchange", handleFullscreenExit);
+  document.addEventListener("webkitfullscreenchange", handleFullscreenExit);
+
+  window.addEventListener("DOMContentLoaded", function () {
+    const nameInput = document.getElementById("student-name");
+    const classInput = document.getElementById("student-class");
+    if (nameInput) {
+      nameInput.addEventListener("input", () => {
+        nameInput.classList.remove("input-error");
+        persistedData.studentName = nameInput.value;
+        saveStorage();
+      });
+    }
+    if (classInput) {
+      classInput.addEventListener("input", () => {
+        classInput.classList.remove("input-error");
+        persistedData.studentClass = classInput.value;
+        saveStorage();
+      });
+    }
+    renderPersistedUI();
+  });
+
+  // =========================================================================
+  // 10. BẢO VỆ TUYỆT ĐỐI TOÀN TRANG: CHẶN CHUỘT PHẢI, COPY & INSPECT/DEVTOOLS
+  // =========================================================================
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    showToast("🚫 Không được phép nhấn chuột phải trên trang học liệu!");
+    return false;
+  }, { capture: true });
+
+  ["copy", "cut", "paste", "dragstart", "drop"].forEach(evtName => {
+    document.addEventListener(evtName, function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      showToast("🚫 Chức năng sao chép / dán đã bị vô hiệu hóa!");
+      return false;
+    }, { capture: true });
+  });
+
+  document.addEventListener("selectstart", function (e) {
+    if (e.target && e.target.tagName === "INPUT") return true;
+    e.preventDefault();
+    return false;
+  }, { capture: true });
+
+  document.addEventListener("keydown", function (e) {
+    const key = e.key || "";
+    const lower = key.toLowerCase();
+    const code = e.keyCode || 0;
+
+    // F12
+    if (key === "F12" || code === 123) {
+      e.preventDefault();
+      e.stopPropagation();
+      showToast("🚫 Phím F12 / DevTools đã bị vô hiệu hóa!");
+      return false;
+    }
+
+    // Tổ hợp mở DevTools: Ctrl+Shift+I/J/C/K/M/E hoặc Cmd+Option+I/J/C/K/U
+    const devToolsMod = (e.ctrlKey || e.metaKey) && (e.shiftKey || e.altKey);
+    if (devToolsMod && (["i", "j", "c", "k", "m", "e", "u"].includes(lower) || [73, 74, 67, 75, 77, 69, 85].includes(code))) {
+      e.preventDefault();
+      e.stopPropagation();
+      showToast("🚫 Công cụ Inspect / DevTools đã bị khóa!");
+      return false;
+    }
+
+    // Chặn Ctrl/Cmd + U (View source), S (Save), C (Copy), X (Cut), V (Paste)
+    if ((e.ctrlKey || e.metaKey) && (["u", "s", "c", "x", "v"].includes(lower) || [85, 83, 67, 88, 86].includes(code))) {
+      e.preventDefault();
+      e.stopPropagation();
+      showToast("🚫 Phím tắt sao chép / xem mã nguồn đã bị chặn!");
+      return false;
+    }
+
+    // Chặn Ctrl/Cmd + P (Chỉ cho phép in PDF khi đã đạt 3/3 lượt)
+    if ((e.ctrlKey || e.metaKey) && (lower === "p" || code === 80)) {
+      e.preventDefault();
+      e.stopPropagation();
+      exportPDF();
+      return false;
+    }
+  }, { capture: true });
+
+  function triggerDevToolsLock() {
+    if (isDevToolsLocked || isPrinting) return;
+    isDevToolsLocked = true;
+    const container = document.getElementById("main-app-container");
+    if (container) container.style.display = "none";
+    const lockScreen = document.getElementById("devtools-lock-screen");
+    if (lockScreen) lockScreen.classList.add("visible");
+    if (isAttemptActive) {
+      recordViolation("Cố tình mở công cụ Inspect / DevTools");
+    }
+  }
+
+  // Tầng 1: Phát hiện DevTools mở dạng Dock (chênh lệch kích thước cửa sổ > 160px)
+  setInterval(function () {
+    if (isPrinting || isDevToolsLocked) return;
+    const widthDiff = window.outerWidth - window.innerWidth;
+    const heightDiff = window.outerHeight - window.innerHeight;
+    if (widthDiff > 160 || heightDiff > 160) {
+      triggerDevToolsLock();
+    }
+  }, 800);
+
+  // Tầng 2: Bẫy debugger đo thời gian trễ thực thi
+  setInterval(function () {
+    if (isPrinting || isDevToolsLocked) return;
+    const t0 = performance.now();
+    (function () { return false; }["constructor"]("debugger")["call"]());
+    const t1 = performance.now();
+    if (t1 - t0 > 120) {
+      triggerDevToolsLock();
+    }
+  }, 1000);
+
+  // Gắn tường minh các hàm điều khiển giao diện vào window
+  window.switchMainTab = switchMainTab;
+  window.startNewAttempt = startNewAttempt;
+  window.selectOption = selectOption;
+  window.gradeQuiz = gradeQuiz;
+  window.exportPDF = exportPDF;
+  window.resetStudentStorage = resetStudentStorage;
+  window.resumeFullscreen = resumeFullscreen;
+  window.scrollToTop = scrollToTop;
+  window.showToast = showToast;
+
+  // Hook kiểm thử nội bộ chỉ hỗ trợ mô phỏng trạng thái (không lộ đáp án)
+  window.__proctorDebugState = function () {
+    return {
+      activeTab,
+      isAttemptActive,
+      isGraded,
+      passCount: persistedData.passCount,
+      sessionsCount: persistedData.sessions.length,
+      currentViolations,
+      isDevToolsLocked,
+      questionsCount: currentQuestions.length
+    };
+  };
+})();
+</script>
+</body>
+</html>
