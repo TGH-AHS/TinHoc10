@@ -49,7 +49,8 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
     }
 
@@ -94,7 +95,7 @@
     .banner p {
       font-size: 14.5px;
       color: #e2e8f0;
-      max-width: 780px;
+      max-width: 1020px;
     }
 
     /* TAB NAVIGATION */
@@ -1089,6 +1090,73 @@
       color: #b91c1c;
     }
 
+    /* LAYOUT 2 CỘT THỰC HÀNH: CODE + SƠ ĐỒ KHỐI */
+    .practice-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.98fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 980px) {
+      .practice-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .practice-code-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .flowchart-panel {
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flowchart-header {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .flowchart-header span.flow-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .flowchart-svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .flowchart-svg-wrap svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
     .vscode-window {
       background-color: var(--code-bg);
       border-radius: 8px;
@@ -1605,6 +1673,8 @@
       </div>
     </div>
     <div class="card-desc">Các phép so sánh (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) trả về kết quả kiểu <code>bool</code> (<code>True</code> hoặc <code>False</code>). Chú ý phép so sánh xâu phân biệt chữ hoa và chữ thường.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1629,6 +1699,27 @@ s == 'number' là: False
 s != 'number' là: True</div>
     </div>
     <div class="note-box">💡 <strong>Bảng phép so sánh trong Python:</strong> <code>&lt;</code> (nhỏ hơn), <code>&lt;=</code> (nhỏ hơn hoặc bằng), <code>&gt;</code> (lớn hơn), <code>&gt;=</code> (lớn hơn hoặc bằng), <code>==</code> (bằng nhau), <code>!=</code> (khác nhau).</div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Cấu trúc tuần tự</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-vd1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="117.0" y="9.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="30.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="190" y1="43" x2="190" y2="61.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd1)"/>
+<rect x="37.0" y="63.0" width="306" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="83.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Gán a = 10, b = 2, s = &quot;Number&quot;</text>
+<line x1="190" y1="97.0" x2="190" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd1)"/>
+<rect x="37.0" y="117.0" width="306" height="49" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="138.1" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">So sánh: a &gt; 10, b &lt; 3,</text>
+<text x="190" y="152.8" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">s == &#x27;number&#x27;, s != &#x27;number&#x27;</text>
+<line x1="190" y1="166.0" x2="190" y2="184.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd1)"/>
+<polygon points="55.0,186.0 347.0,186.0 325.0,235.0 33.0,235.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="190" y="207.1" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In kết quả bool:</text>
+<text x="190" y="221.8" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">False, True, False, True</text>
+<line x1="190" y1="235.0" x2="190" y2="253.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd1)"/>
+<rect x="117.0" y="255.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="276.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- VÍ DỤ 2 -->
@@ -1640,6 +1731,8 @@ s != 'number' là: True</div>
       </div>
     </div>
     <div class="card-desc">Thực hành tính giá trị các biến lôgic <code>b</code>, <code>c</code>, <code>a</code> bằng cách kết hợp nhiều biểu thức so sánh thông qua các toán tử <code>and</code> (và), <code>or</code> (hoặc), <code>not</code> (phủ định).</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1665,6 +1758,27 @@ s != 'number' là: True</div>
 c = True
 a = False</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Toán tử and / or / not</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-vd2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="117.0" y="9.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="30.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="190" y1="43" x2="190" y2="61.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd2)"/>
+<rect x="37.0" y="63.0" width="306" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="83.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Gán x = 10, y = 5, z = 9</text>
+<line x1="190" y1="97.0" x2="190" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd2)"/>
+<rect x="37.0" y="117.0" width="306" height="64" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="138.2" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">b = x &lt; 11 and z &gt; 5</text>
+<text x="190" y="152.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">c = x &gt; 15 or y &lt; 9</text>
+<text x="190" y="167.6" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">a = not b</text>
+<line x1="190" y1="181.0" x2="190" y2="199.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd2)"/>
+<polygon points="55.0,201.0 347.0,201.0 325.0,235.0 33.0,235.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="190" y="221.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In b, c, a (True, True, False)</text>
+<line x1="190" y1="235.0" x2="190" y2="253.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd2)"/>
+<rect x="117.0" y="255.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="276.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- VÍ DỤ 3 -->
@@ -1676,6 +1790,8 @@ a = False</div>
       </div>
     </div>
     <div class="card-desc">Kiểm chứng lại câu hỏi củng cố trang 102: <code>a) 100%4 == 0</code> và <code>b) 111//5 != 20 or 20%3 != 0</code>.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1695,6 +1811,26 @@ a = False</div>
       <div class="terminal-content">a) 100 % 4 == 0 -&gt; True
 b) 111//5 != 20 or 20%3 != 0 -&gt; True</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Kiểm tra biểu thức</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 380 285" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-vd3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="117.0" y="9.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="30.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="190" y1="43" x2="190" y2="61.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd3)"/>
+<rect x="37.0" y="63.0" width="306" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="83.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Tính a) 100 % 4 == 0</text>
+<line x1="190" y1="97.0" x2="190" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd3)"/>
+<rect x="37.0" y="117.0" width="306" height="49" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="138.1" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Tính b) 111 // 5 != 20</text>
+<text x="190" y="152.8" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">or 20 % 3 != 0</text>
+<line x1="190" y1="166.0" x2="190" y2="184.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd3)"/>
+<polygon points="55.0,186.0 347.0,186.0 325.0,220.0 33.0,220.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="190" y="206.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In kết quả: True, True</text>
+<line x1="190" y1="220.0" x2="190" y2="238.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd3)"/>
+<rect x="117.0" y="240.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="261.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- PHẦN 2: CÂU LỆNH RẼ NHÁNH IF -->
@@ -1709,6 +1845,8 @@ b) 111//5 != 20 or 20%3 != 0 -&gt; True</div>
       </div>
     </div>
     <div class="card-desc">Cú pháp: <code>if &lt;điều kiện&gt;:</code> kết thúc bằng dấu hai chấm, khối lệnh bên dưới viết thụt vào thẳng hàng (1 tab hoặc 4 dấu cách). Nếu điều kiện đúng mới thực hiện khối lệnh.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1728,6 +1866,28 @@ b) 111//5 != 20 or 20%3 != 0 -&gt; True</div>
       <div class="terminal-content"><span class="terminal-input-prompt">Nhập số tự nhiên n: </span><span class="terminal-user-input">15</span>
 n là số lớn hơn 0</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Lệnh if dạng thiếu</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 400 331" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-vd4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="97.0" y="8.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="165" y="28.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="165" y1="40" x2="165" y2="59.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd4)"/>
+<polygon points="60.0,61.0 290.0,61.0 270.0,95.0 40.0,95.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="165" y="81.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Nhập số tự nhiên n</text>
+<line x1="165" y1="95.0" x2="165" y2="117.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd4)"/>
+<polygon points="165,119.0 255.0,148 165,177.0 75.0,148" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+<text x="165" y="151.9" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">n &gt; 0 ?</text>
+<line x1="165" y1="177.0" x2="165" y2="217.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd4)"/>
+<text x="155" y="193.0" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Đúng</text>
+<polygon points="63.0,219.0 287.0,219.0 267.0,253.0 43.0,253.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="165" y="239.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In: &quot;n là số lớn hơn 0&quot;</text>
+<line x1="165" y1="253.0" x2="165" y2="287.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd4)"/>
+<text x="267.0" y="142" text-anchor="start" fill="#dc2626" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Sai</text>
+<path d="M 255.0 148 L 345 148 L 345 275.0 L 167 275.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd4)"/>
+<rect x="97.0" y="289.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="165" y="309.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- VÍ DỤ 5 -->
@@ -1739,6 +1899,8 @@ n là số lớn hơn 0</div>
       </div>
     </div>
     <div class="card-desc">Tính và in ra giá trị tuyệt đối của hiệu hai số <code>|a - b|</code>. Chú ý <code>if</code> và <code>else</code> viết thẳng lề trái với nhau.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1762,6 +1924,31 @@ n là số lớn hơn 0</div>
 <span class="terminal-input-prompt">Nhập số b: </span><span class="terminal-user-input">9</span>
 Giá trị tuyệt đối hiệu là: 5</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Lệnh if - else dạng đủ</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 460 324" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-vd5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="162.0" y="8.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="230" y="28.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="230" y1="40" x2="230" y2="59.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd5)"/>
+<polygon points="120.0,61.0 360.0,61.0 340.0,95.0 100.0,95.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="230" y="81.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Nhập hai số nguyên a, b</text>
+<line x1="230" y1="95.0" x2="230" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd5)"/>
+<polygon points="230,117.0 325.0,146.0 230,175.0 135.0,146.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+<text x="230" y="149.9" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">a &gt; b ?</text>
+<path d="M 135.0 146.0 L 90 146.0 L 90 200.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd5)"/>
+<text x="125.0" y="138.0" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Đúng</text>
+<polygon points="23.0,202.0 175.0,202.0 157.0,236.0 5.0,236.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="90" y="222.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In hiệu: a - b</text>
+<path d="M 325.0 146.0 L 370 146.0 L 370 200.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd5)"/>
+<text x="335.0" y="138.0" text-anchor="start" fill="#dc2626" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Sai</text>
+<polygon points="303.0,202.0 455.0,202.0 437.0,236.0 285.0,236.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="370" y="222.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In hiệu: b - a</text>
+<path d="M 90 236.0 L 90 260.0 L 370 260.0 L 370 236.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<line x1="230" y1="260.0" x2="230" y2="280.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd5)"/>
+<rect x="162.0" y="282.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="230" y="302.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- VÍ DỤ 6 -->
@@ -1773,6 +1960,8 @@ Giá trị tuyệt đối hiệu là: 5</div>
       </div>
     </div>
     <div class="card-desc">Yêu cầu nhập một số nguyên dương <code>k</code>; nếu người dùng nhập số âm hoặc số 0 (<code>k &lt;= 0</code>) thì cảnh báo lỗi.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1790,6 +1979,28 @@ Giá trị tuyệt đối hiệu là: 5</div>
       <div class="terminal-content"><span class="terminal-input-prompt">Nhập một số nguyên dương: </span><span class="terminal-user-input">-5</span>
 Bạn nhập sai rồi!</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Lệnh if dạng thiếu</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 400 331" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-vd6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="97.0" y="8.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="165" y="28.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="165" y1="40" x2="165" y2="59.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd6)"/>
+<polygon points="60.0,61.0 290.0,61.0 270.0,95.0 40.0,95.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="165" y="81.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Nhập số nguyên dương k</text>
+<line x1="165" y1="95.0" x2="165" y2="117.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd6)"/>
+<polygon points="165,119.0 255.0,148 165,177.0 75.0,148" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+<text x="165" y="151.9" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">k &lt;= 0 ?</text>
+<line x1="165" y1="177.0" x2="165" y2="217.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd6)"/>
+<text x="155" y="193.0" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Đúng</text>
+<polygon points="63.0,219.0 287.0,219.0 267.0,253.0 43.0,253.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="165" y="239.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In: &quot;Bạn nhập sai rồi!&quot;</text>
+<line x1="165" y1="253.0" x2="165" y2="287.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd6)"/>
+<text x="267.0" y="142" text-anchor="start" fill="#dc2626" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Sai</text>
+<path d="M 255.0 148 L 345 148 L 345 275.0 L 167 275.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-vd6)"/>
+<rect x="97.0" y="289.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="165" y="309.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- PHẦN 3: THỰC HÀNH TRONG SGK -->
@@ -1804,6 +2015,8 @@ Bạn nhập sai rồi!</div>
       </div>
     </div>
     <div class="card-desc">Viết chương trình nhập số tự nhiên <code>n</code> từ bàn phím, sử dụng phép toán chia lấy dư <code>n % 2</code> để thông báo số vừa nhập là chẵn hay lẻ.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1823,6 +2036,33 @@ Bạn nhập sai rồi!</div>
       <div class="terminal-content"><span class="terminal-input-prompt">Nhập số tự nhiên n: </span><span class="terminal-user-input">24</span>
 Số đã nhập là số chẵn.</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Rẽ nhánh 2 trường hợp</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 460 331" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-b7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="162.0" y="8.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="230" y="28.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="230" y1="40" x2="230" y2="59.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b7)"/>
+<polygon points="120.0,61.0 360.0,61.0 340.0,95.0 100.0,95.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="230" y="81.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Nhập số tự nhiên n</text>
+<line x1="230" y1="95.0" x2="230" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b7)"/>
+<polygon points="230,117.0 330.0,146.0 230,175.0 130.0,146.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+<text x="230" y="149.9" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">n % 2 == 0 ?</text>
+<path d="M 130.0 146.0 L 90 146.0 L 90 192.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b7)"/>
+<text x="120.0" y="138.0" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Đúng</text>
+<polygon points="23.0,194.5 175.0,194.5 157.0,243.5 5.0,243.5" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="90" y="215.6" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In: &quot;Số đã nhập</text>
+<text x="90" y="230.3" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">là số chẵn.&quot;</text>
+<path d="M 330.0 146.0 L 370 146.0 L 370 192.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b7)"/>
+<text x="340.0" y="138.0" text-anchor="start" fill="#dc2626" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Sai</text>
+<polygon points="303.0,194.5 455.0,194.5 437.0,243.5 285.0,243.5" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="370" y="215.6" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In: &quot;Số đã nhập</text>
+<text x="370" y="230.3" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">là số lẻ.&quot;</text>
+<path d="M 90 243.5 L 90 267.5 L 370 267.5 L 370 243.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+<line x1="230" y1="267.5" x2="230" y2="287.5" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b7)"/>
+<rect x="162.0" y="289.5" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="230" y="309.7" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- THỰC HÀNH 2 -->
@@ -1834,6 +2074,8 @@ Số đã nhập là số chẵn.</div>
       </div>
     </div>
     <div class="card-desc">Mức 0–50 kWh: <code>1.678</code> nghìn đ/kWh; Mức 51–100 kWh: <code>1.734</code> nghìn đ/kWh; Trên 100 kWh: <code>2.014</code> nghìn đ/kWh. Dùng lệnh <code>if - else</code> lồng nhau và hàm <code>round(t)</code> để làm tròn kết quả.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1857,6 +2099,45 @@ Số đã nhập là số chẵn.</div>
       <div class="terminal-content"><span class="terminal-input-prompt">Nhập số kWh tiêu thụ điện nhà em: </span><span class="terminal-user-input">120</span>
 Số tiền điện phải trả là: 211 nghìn đồng</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Lệnh if - else lồng nhau</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 510 470" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="177.0" y="8.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="245" y="28.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="245" y1="40" x2="245" y2="57.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b8)"/>
+<polygon points="137.0,59.0 373.0,59.0 353.0,93.0 117.0,93.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="245" y="79.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Nhập số kWh tiêu thụ k</text>
+<line x1="245" y1="93.0" x2="245" y2="112" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b8)"/>
+<polygon points="245,114.0 323.0,140 245,166.0 167.0,140" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+<text x="245" y="143.9" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">k &lt;= 50 ?</text>
+<path d="M 167 140 L 82 140 L 82 207.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b8)"/>
+<text x="158" y="133" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Đúng</text>
+<rect x="14.0" y="209.0" width="136" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="82" y="229.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">t = k * 1.678</text>
+<path d="M 323 140 L 330 140 L 330 186" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b8)"/>
+<text x="330" y="133" text-anchor="start" fill="#dc2626" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Sai</text>
+<polygon points="330,188.0 403.0,214 330,240.0 257.0,214" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+<text x="330" y="217.9" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">k &lt;= 100 ?</text>
+<path d="M 257 214 L 232 214 L 232 273.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b8)"/>
+<text x="252" y="207" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Đúng</text>
+<rect x="160.0" y="275.5" width="144" height="49" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="232" y="296.6" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">t = 50*1.678 +</text>
+<text x="232" y="311.3" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">(k - 50) * 1.734</text>
+<path d="M 403 214 L 424 214 L 424 273.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b8)"/>
+<text x="410" y="207" text-anchor="start" fill="#dc2626" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Sai</text>
+<rect x="346.0" y="275.5" width="156" height="49" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="424" y="296.6" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">t = 50*1.678 + 50*1.734</text>
+<text x="424" y="311.3" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">+ (k - 100) * 2.014</text>
+<path d="M 82 243.0 L 82 352 L 424 352 L 424 324.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+<line x1="232" y1="324.5" x2="232" y2="352" stroke="#475569" stroke-width="1.6"/>
+<line x1="245" y1="352" x2="245" y2="373.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b8)"/>
+<polygon points="140.0,375.0 370.0,375.0 350.0,409.0 120.0,409.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="245" y="395.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In round(t) nghìn đồng</text>
+<line x1="245" y1="409.0" x2="245" y2="426" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b8)"/>
+<rect x="177.0" y="428.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="245" y="448.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- PHẦN 4: LUYỆN TẬP & VẬN DỤNG -->
@@ -1871,6 +2152,8 @@ Số tiền điện phải trả là: 211 nghìn đồng</div>
       </div>
     </div>
     <div class="card-desc">Kiểm tra: a) <code>x</code> trong khoảng <code>(0; 10)</code>; b) <code>y</code> nằm ngoài đoạn <code>[1; 2]</code>; c) <code>z</code> nằm trong đoạn <code>[0; 1]</code> hoặc <code>[5; 10]</code>.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1896,6 +2179,27 @@ Số tiền điện phải trả là: 211 nghìn đồng</div>
 b) y ngoài [1; 2]: True
 c) z thuộc [0;1] U [5;10]: True</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Kiểm tra khoảng / đoạn</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-b9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="117.0" y="9.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="30.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="190" y1="43" x2="190" y2="61.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b9)"/>
+<rect x="37.0" y="63.0" width="306" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="83.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Gán x = 5, y = 3.5, z = 7</text>
+<line x1="190" y1="97.0" x2="190" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b9)"/>
+<rect x="37.0" y="117.0" width="306" height="64" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="138.2" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">a) x &gt; 0 and x &lt; 10</text>
+<text x="190" y="152.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">b) y &lt; 1 or y &gt; 2</text>
+<text x="190" y="167.6" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">c) (0&lt;=z&lt;=1) or (5&lt;=z&lt;=10)</text>
+<line x1="190" y1="181.0" x2="190" y2="199.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b9)"/>
+<polygon points="55.0,201.0 347.0,201.0 325.0,235.0 33.0,235.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="190" y="221.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In kết quả: True, True, True</text>
+<line x1="190" y1="235.0" x2="190" y2="253.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b9)"/>
+<rect x="117.0" y="255.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="276.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- LUYỆN TẬP 2 -->
@@ -1907,6 +2211,8 @@ c) z thuộc [0;1] U [5;10]: True</div>
       </div>
     </div>
     <div class="card-desc">Thử nghiệm các cặp giá trị <code>m, n</code> để ba biểu thức lôgic (a, b, c) đều trả về <code>True</code>.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1929,6 +2235,27 @@ c) z thuộc [0;1] U [5;10]: True</div>
 b) m%100==0 and m%400!=0 -&gt; True
 c) n%3==0 or (n%3!=0 and n%4==0) -&gt; True</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Kiểm chứng chia hết</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-b10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="117.0" y="9.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="30.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="190" y1="43" x2="190" y2="61.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b10)"/>
+<rect x="37.0" y="63.0" width="306" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="83.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Gán m = 100, n = 12</text>
+<line x1="190" y1="97.0" x2="190" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b10)"/>
+<rect x="37.0" y="117.0" width="306" height="64" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="190" y="138.2" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">a) 100%m==0 and n%5!=0</text>
+<text x="190" y="152.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">b) m%100==0 and m%400!=0</text>
+<text x="190" y="167.6" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">c) n%3==0 or (n%3!=0 &amp; n%4==0)</text>
+<line x1="190" y1="181.0" x2="190" y2="199.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b10)"/>
+<polygon points="55.0,201.0 347.0,201.0 325.0,235.0 33.0,235.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="190" y="221.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In kết quả: True, True, True</text>
+<line x1="190" y1="235.0" x2="190" y2="253.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b10)"/>
+<rect x="117.0" y="255.0" width="146" height="34" rx="17.0" ry="17.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="190" y="276.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- VẬN DỤNG 1 -->
@@ -1940,6 +2267,8 @@ c) n%3==0 or (n%3!=0 and n%4==0) -&gt; True</div>
       </div>
     </div>
     <div class="card-desc">Nếu khối lượng cam mua dưới <code>5 kg</code> thì giá <code>12 000 đồng/kg</code>; từ <code>5 kg</code> trở lên thì giá <code>10 000 đồng/kg</code>.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1960,6 +2289,34 @@ c) n%3==0 or (n%3!=0 and n%4==0) -&gt; True</div>
       <div class="terminal-content"><span class="terminal-input-prompt">Nhập khối lượng cam muốn mua (kg): </span><span class="terminal-user-input">6</span>
 Số tiền phải trả là: 60000 đồng</div>
     </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Rẽ nhánh tính tiền</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 460 378" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-b11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="162.0" y="8.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="230" y="28.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="230" y1="40" x2="230" y2="59.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b11)"/>
+<polygon points="120.0,61.0 360.0,61.0 340.0,95.0 100.0,95.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="230" y="81.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Nhập khối lượng cam kg</text>
+<line x1="230" y1="95.0" x2="230" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b11)"/>
+<polygon points="230,117.0 325.0,146.0 230,175.0 135.0,146.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+<text x="230" y="149.9" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">kg &lt; 5 ?</text>
+<path d="M 135.0 146.0 L 90 146.0 L 90 200.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b11)"/>
+<text x="125.0" y="138.0" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Đúng</text>
+<rect x="11.0" y="202.0" width="158" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="90" y="222.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">tien = kg * 12000</text>
+<path d="M 325.0 146.0 L 370 146.0 L 370 200.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b11)"/>
+<text x="335.0" y="138.0" text-anchor="start" fill="#dc2626" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Sai</text>
+<rect x="291.0" y="202.0" width="158" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="370" y="222.9" text-anchor="middle" fill="#78350f" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">tien = kg * 10000</text>
+<path d="M 90 236.0 L 90 260.0 L 370 260.0 L 370 236.0" fill="none" stroke="#475569" stroke-width="1.6"/>
+<line x1="230" y1="260.0" x2="230" y2="278.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b11)"/>
+<polygon points="125.0,280.0 355.0,280.0 335.0,314.0 105.0,314.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="230" y="300.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In int(tien) đồng</text>
+<line x1="230" y1="314.0" x2="230" y2="334.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b11)"/>
+<rect x="162.0" y="336.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="230" y="356.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
+    </div>
   </div>
 
   <!-- VẬN DỤNG 2 -->
@@ -1971,6 +2328,8 @@ Số tiền phải trả là: 60000 đồng</div>
       </div>
     </div>
     <div class="card-desc">Năm <code>n</code> là năm nhuận nếu <code>n</code> chia hết cho 400 hoặc <code>n</code> chia hết cho 4 đồng thời không chia hết cho 100.</div>
+    <div class="practice-split">
+    <div class="practice-code-col">
     <div class="vscode-window">
       <div class="vscode-header">
         <div class="vscode-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
@@ -1989,6 +2348,35 @@ Số tiền phải trả là: 60000 đồng</div>
       <div class="terminal-header">&gt;_ MÔ PHỎNG MÀN HÌNH CHẠY (OUTPUT &amp; INPUT):</div>
       <div class="terminal-content"><span class="terminal-input-prompt">Nhập số năm n: </span><span class="terminal-user-input">2024</span>
 Năm 2024 là năm nhuận.</div>
+    </div>
+    </div>
+    <div class="flowchart-panel"><div class="flowchart-header"><span>🔀 Sơ đồ khối thuật toán</span><span class="flow-sub">Rẽ nhánh điều kiện ghép</span></div><div class="flowchart-svg-wrap"><svg viewBox="0 0 460 355" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr-b12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect x="162.0" y="8.0" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="230" y="28.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Bắt đầu</text>
+<line x1="230" y1="40" x2="230" y2="59.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b12)"/>
+<polygon points="120.0,61.0 360.0,61.0 340.0,95.0 100.0,95.0" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="230" y="81.9" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Nhập số năm n</text>
+<line x1="230" y1="95.0" x2="230" y2="115.0" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b12)"/>
+<polygon points="230,117.0 348.0,158.0 230,199.0 112.0,158.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+<text x="230" y="147.2" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">n % 400 == 0 or</text>
+<text x="230" y="161.9" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">(n % 4 == 0 and</text>
+<text x="230" y="176.6" text-anchor="middle" fill="#134e4a" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">n % 100 != 0) ?</text>
+<path d="M 112.0 158.0 L 90 158.0 L 90 216.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b12)"/>
+<text x="102.0" y="150.0" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Đúng</text>
+<polygon points="23.0,218.5 175.0,218.5 157.0,267.5 5.0,267.5" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="90" y="239.6" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In: &quot;Năm n</text>
+<text x="90" y="254.3" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">là năm nhuận.&quot;</text>
+<path d="M 348.0 158.0 L 370 158.0 L 370 216.5" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b12)"/>
+<text x="358.0" y="150.0" text-anchor="start" fill="#dc2626" font-size="11.5" font-weight="800" font-family="Arial, sans-serif">Sai</text>
+<polygon points="303.0,218.5 455.0,218.5 437.0,267.5 285.0,267.5" fill="#e0f2fe" stroke="#0267B1" stroke-width="1.6"/>
+<text x="370" y="239.6" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">In: &quot;Năm n</text>
+<text x="370" y="254.3" text-anchor="middle" fill="#0c4a6e" font-size="11.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">không là năm nhuận.&quot;</text>
+<path d="M 90 267.5 L 90 291.5 L 370 291.5 L 370 267.5" fill="none" stroke="#475569" stroke-width="1.6"/>
+<line x1="230" y1="291.5" x2="230" y2="311.5" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-b12)"/>
+<rect x="162.0" y="313.5" width="136" height="32" rx="16.0" ry="16.0" fill="#0f172a" stroke="#0267B1" stroke-width="1.5"/>
+<text x="230" y="333.7" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">Kết thúc</text>
+</svg></div></div>
     </div>
   </div>
 
